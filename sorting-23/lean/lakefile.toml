@@ -1,0 +1,6 @@
+name = "sorting23"
+version = "0.1.0"
+defaultTargets = ["Sorting23"]
+
+[[lean_lib]]
+name = "Sorting23"
