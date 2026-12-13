@@ -1,0 +1,175 @@
+\section{Can both lower bounds be tight?}\label{sec:both}
+The two adversaries in Section \ref{sec:lower} follow the same path up to a particular query. We use this common history to improve the lower bound without imposing any restriction on the strategy.
+
+\begin{theorem}[Simultaneous equality]\label{thm:both}
+If $D=\AAe<\UU$, then $\PP\ge D+1$.
+\end{theorem}
+
+\begin{cor}[Exact cost through three quarters]\label{cor:strip}
+Let $d\ge1$, $g=n-d\ge2$ and $d\le3g$. Then $\PP=\UU=\LL+\eta$, where
+\begin{equation}\label{eq:strip}
+\eta=\begin{cases}
+1 & \text{if } 2g<d\le3g-3,\quad \hh=6,\\
+1 & \text{if } d=3g,\quad \hh=9,\\
+0 & \text{otherwise}.
+\end{cases}
+\end{equation}
+Thus $\pair(25,37)=68$. With $34$ items and a count in any $[a,23]$ with $a<23$, the optimum is $63$.
+\end{cor}
+
+\begin{proof}[Derivation of Corollary \ref{cor:strip}]
+Only $2g<d\le3g$ and $\UU>\LL$ need consideration. By Corollary \ref{cor:dense}, $\hh>q+\lfloor q^2/4\rfloor\ge3$, hence $g\ge7$. For $2g<d\le3g-3$, the ordered pair $(t_D,t_A)$ is $(3,4)$, with thresholds $(5,7)$. For $d=3g-2,3g-1$ both endpoints are 4. For $d=3g$ the endpoints are $(4,5)$, with thresholds $(8,10)$. The strict gaps in Theorem \ref{thm:criterion} therefore give exactly the two rows with $\eta=1$. In these rows substitution gives $D=\AAe$ and $J(t_D)=D+1$. Apply Theorem \ref{thm:both}.
+\end{proof}
+
+\subsection{Two extremal completions}
+For the rest of this section suppose a correct tree has depth $D=\AAe<\UU$. In particular $d>2g$ and $t_A>t_D$. On its all-positive path let $G$ be the graph at the critical edge $e$ of Section \ref{sec:cover}. Write $G^-=G-e$. There are graphs $G_0,G_1$ on the whole population with
+\begin{align*}
+ G&\subseteq G_0, & |E(G_0)|&=D, & I&\text{ the unique independent }g\text{-set in }G_0,\\
+ G^-&\subseteq G_1, & |E(G_1)|&=2(d-1)+B(d-1,g), &
+ J&\text{ the unique independent }(g+1)\text{-set in }G_1.
+\end{align*}
+Indeed, equality in the first adversary forces $D$ distinct positive tests all the way to a leaf, giving $G_0$. The auxiliary adversary first answers negatively at $e$. In its first case of Section \ref{sec:lower} the graph at the stopping query already has the required uniqueness. In its second case add the $q-1$ edges of \eqref{eq:reserve}, with $q$ as in that proof. In either case any excess edge would increase the depth bound. This gives $G_1$. Both ends of $e$ belong to $J$ since $\alpha(G)=g$.
+
+Put $Y=V\setminus I$ and $X=V\setminus J$. Equality in Lemma \ref{lem:unique} partitions $Y$ into $g-1$ balanced cliques in $G_0$, called \emph{bins}, and $X$ into $g$ balanced cliques in $G_1$, called \emph{classes}. In each partition there are no edges between the cliques. To see the equality case of the peeling bound, the first maximal independent set must have full size and each remaining vertex must have exactly one neighbor in it. Two vertices with the same neighbor must be adjacent by replacement. These cliques alone cost at least $B$, forcing balance and exhausting the edges.
+
+
+\subsection{Trees of representative edges}\label{sec:trees}
+Every $y\in Y$ has precisely two neighbors in $I$ in $G_0$. Call them its anchors and draw an edge between them, colored by the bin of $y$. Any choice of one edge per color is a tree on $I$. In fact $k$ vertices of different bins must have at least $k+1$ anchors in total, since otherwise they can replace $k$ vertices of $I$. This excludes cycles, including parallel pairs. The same holds for $X,J$ in $G_1$.
+
+We use the graph theorem of Hoffman, Horn, Johnson and Owens \cite[Theorem 2]{hhjo}, with a binary matroid extension in \cite[Corollary 3]{bs}. When every choice of one edge per color is a spanning tree, the vertices can be made the leaves of a binary tree. Each color occupies one internal node. All its edges go between the two children, with both ends below that node.
+
+Here is a short proof. Fix one representative tree. The path in it for any option of color $i$ uses the representative of $i$, by exchange. Draw $i\to j$ if such a path uses another color $j$. A shortest directed cycle is impossible. Choose each cycle color's option witnessing the next arc. Its path meets the cycle colors only in that color and its successor, by minimality. The sum of the paths modulo two thus uses only off-cycle edges. Taking boundaries gives a nontrivial dependence among the chosen options and the unchanged off-cycle edges, contrary to their forming a tree. A color with no incoming arc now gives the desired cut by removing its representative. All other colors stay on their own sides. Recurse.
+
+\begin{lem}[A component with equally many anchors and cliques]\label{lem:root}
+Suppose a graph consists of $s$ disjoint nonempty cliques, $s$ independent anchors, and links from each clique vertex to one or two anchors. Call a vertex weak or strong according as it has one link or two. Assume
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item the independence number is $s$ and deleting any link increases it,
+\item the anchor edges of any choice of strong vertices from different cliques form a forest.
+\end{enumerate}
+Each component has equally many anchors and cliques. One clique consists entirely of weak vertices. All others are strong and their representatives form a tree on the component's anchors. Root this tree at the neighbor of any selected weak vertex. Every fixed strong option occurs in both orientations away from the root as the other choices vary.
+\end{lem}
+\begin{proof}
+Add a symbol $*$ and encode a weak vertex by an edge from $*$ to its anchor. Use the cliques as colors. Any $k$ representatives meet at least $k$ real anchors, since one could otherwise add all the untouched anchors and exceed $s$. This rules out a cycle through $*$, so all transversals are trees. In a tree rooted at $*$ the child endpoints give a bijection from representatives to real anchors. If some strong option always used the same child, deleting the other link would preserve these assignments. Every partial choice still has at least as many neighbors as vertices, contradicting the necessity of that link.
+
+Take the top cut in the binary tree just described. All crossing options must be weak, since each would have a fixed orientation. The side without $*$ has only strong colors inside it and they span that side. Together with the crossing clique this gives one connected component of the original graph. Continue on the side of $*$. The child orientations within each component are precisely those rooted at the selected weak vertex's neighbor.
+\end{proof}
+
+
+\subsection{Where two classes meet}\label{sec:merge}
+Take an inclusion-minimal spanning subgraph $H\subseteq G$ of independence number $g$. It contains $e$. Every class is still a clique in $H$, since otherwise two nonadjacent members and one from every other class give $g+1$ independent vertices in $X$. There are no other edges in $X$, and only $e$ in $J$.
+
+To apply Lemma \ref{lem:root} with anchors $J$, replace $e=ab$ by a path $a-u-v-b$, using two fresh vertices as an extra class. This operation increases the independence number by one, also after deletion of any original link. Indeed any old independent set can add one fresh vertex. A set containing both $a,b$ uses neither fresh vertex and becomes independent in the original graph on dropping $a$. All clique vertices have at least one anchor, since one with none could be added to $J$. Deleting either new link allows $J$ together with the freed vertex. The strong edges form forests by $G_1$. Thus the lemma applies. On restoring $e$, the component with the extra class contains $e$. Every other component has as many anchors in $J$ as classes. In each component the local independence number equals the number of real classes, by taking representatives in $X$ and summing over components.
+
+Every class has size at least $p=\lfloor(d-1)/g\rfloor\ge2$. Its members in $Y$ lie in one bin, and at most one member lies in $I$. Call the class split if it meets $I$. Each $j\in J$ is adjacent in $H$ to every member of some class, since otherwise one nonneighbor per class could join $j$. Thus every bin receives a class, even if we start with a vertex in $Y\cap J$. Exactly one bin $C$ receives two classes. Their combined size is at least $t_A$, whereas $|C|\le t_D<t_A$.
+
+\begin{lem}\label{lem:meeting}
+Exactly one of these two classes is split. Moreover $t_A=t_D+1$, the two classes have total size $t_A$, and $C$ contains no vertex of $J$.
+\end{lem}
+\begin{proof}
+At least one must split. Suppose both do. Use the binary tree for $G_0$ and take the subtree of color $C$. Its region consists of its $r$ leaves in $I$ together with the vertices of its $r-1$ bins. It has no edge to outside leaves. Its independence number in $H$ is $r$, by adjoining the outside leaves. Both statements hold for either child as well.
+
+All $r$ classes received in this region lie wholly in it, since any class member in $I$ is adjacent to its class in $Y$. Taking one $Y$-member per class gives $r$ independent vertices with no edge to the exterior. Consequently $J'$ obtained by dropping one endpoint of $e$ from $J$ has exactly $r$ vertices in the region. Each child with $r_i$ leaves receives $r_i-1$ classes. The two $I$-members of the split classes must be one in each child, or the local independence number is exceeded in $X$.
+
+In a given child take $J'$ there and add a vertex of $C$ from the class whose $I$-member is in that child. Its only anchor in the child is this member, outside $J'$. We may also take $r-r_i$ vertices of $X$ from the other child, one per class there including the other split class. Hence the given child contains at most $r_i-1$ members of $J'$. This puts at least two members of $J'$ in $C$, forcing $|C|\ge t_A$, a contradiction. The size bounds now give all the claims.
+\end{proof}
+
+
+\subsection{The two classes are in one component}\label{sec:onecomp}
+Denote the classes at $C$ by $C_x,C_z$, with $C_x\cap I=\{x\}$. Every $y\in C_x-\{x\}$ is adjacent to $x$. Its neighbors in $J$ lie in $I$, since $C$ contains none of $J$ and distinct bins have no edges between them. Thus it has only one link to $J$ and is weak in the decomposition with anchors $J$. The whole class $C_x$ is the weak clique of a component $W$ of $H$ not containing $e$. In $Y$ all bins other than $C$ are complete in $H$. Otherwise two nonadjacent vertices in that bin, two in $C$ and one in each remaining bin would exceed $g$.
+
+Suppose $C_z$ lies in another component $B$. Split $C$ into its two parts in $Y$. There are now $g$ cliques on $Y$, each in one component. In each component the number of these cliques equals the local independence number and hence the number of vertices in $I$, by summation. Every $Y$-vertex has at least one neighbor in $I$ by maximality. Apply Lemma \ref{lem:root} in each component with anchors in $I$. The forest condition holds because no component uses both parts of $C$. The part $C_x-\{x\}$ is strong for these anchors. In each component the second anchor in $G_0$ of every weak option must be external. Otherwise it would make a cycle with the strong tree using different bins.
+
+Fix representatives of the original bins outside $W$, omitting $C$. In their forest on $I$ no two anchors of $W$ are connected, since the strong colors of $W$, including a choice $y$ in $C$, can already span those anchors. The forest has exactly one further component $O$ with no anchor of $W$, by counting edges. It must meet $B$. Indeed every component other than $B,W$ contributes an internal tree and one outgoing edge. A union of such components closed under those edges would contain a cycle.
+
+An option $z\in C_z$ now has one anchor in $O$. If its clique is weak, the internal strong tree of $B$ is present. If strong, that tree lacks just the edge for this clique and $z$ joins the two pieces. In either case both anchors cannot be in $O$. Contract the fixed forest. In the resulting graph $z$ joins $O$ to a fixed anchor $p_0$ of $W$.
+
+In any completion with the fixed $y$, the representative of the weak clique of $W$ must join its chosen root to $O$. Replacing $y$ by $z$ still gives a tree. Hence the edge for $y$ always separates the chosen root from $p_0$ in the strong tree of $W$. Its orientation is therefore fixed. Indeed, changing just the root leaves it opposite $p_0$. Changing one other tree edge can transfer a subtree from one side of $y$ to the other but cannot move two separated vertices in opposite directions. All choices are connected by such single changes. This contradicts Lemma \ref{lem:root}. Thus both classes belong to $W$.
+
+
+\subsection{Five possible size patterns}\label{sec:patterns}
+Write $k=|I\cap W|=|J\cap W|$, also the number of classes in $W$. There are as many vertices of $(J\setminus I)\cap W$ as split classes there. Each split class other than $C_x$ has exactly one such vertex in its bin. Its members in $Y$ already meet the class member in $I$. Of their two links to $J$ at least one must land outside $I$, and two vertices of $J$ in a complete bin would require $e$. Thus there is one remaining vertex of $(J\setminus I)\cap W$. It belongs to the bin of one unsplit class $C_u$ other than $C_z$. In particular $k\ge3$. Set
+\[
+ i=|C_x|,\qquad j=|C_z|,\qquad \ell=|C_u|,\qquad
+ \beta=(i-1)j+\ell+1.
+\]
+Precisely $\beta$ edges of $G_0$ beyond $H$ are internal to $Y\cap W$ or join $Y\cap W$ to $I$ anywhere. To count them, $H[W]$ has the class edges and $2|X\cap W|-i$ links to $J$. In $G_0$ count bin edges and $2|Y\cap W|$ links to $I$. The two set sizes are equal. In the clique counts replace sizes $i,j,\ell$ by $i+j-1,\ell+1$, leaving the other sizes unchanged. This gives $\beta$. At most one of these extra tests has occurred by $G$. The $(i-1)j$ edges between the parts of $C$ are absent in $G$. Each member of $C_u$ already has two links to $J$ in $H$, one outside $I$. Its second link to $I$ cannot be in $G$, by $G^-\subseteq G_1$ and the class partition.
+
+Since $\hh>q\ge p$, we have $g\ge p+2$. Hence $2p\le t_A=t_D+1\le p+3$ by $d\le(p+1)g$. This leaves $p=2,3$. The possible $(p,t_A,t_D)$ are $(2,4,3),(2,5,4),(3,6,5)$. Balancing the sizes, using $i+j=t_A$ and the bin of size $\ell+1$, gives the following table. In the middle case $d=3g$, so the sole class of size two is already at $C$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}ccc r r rr@{}}
+\toprule
+$i$ & $j$ & $\ell$ & $\beta$ & $s=\beta-3$ &
+\multicolumn{2}{c}{Survivors after $s$ positives, at least}\\
+\cmidrule(l){6-7}
+&&&&& $k=3$ & $k\ge4$ \\
+\midrule
+2 & 2 & 2 & 5 & 2 & 9 & 9\\
+2 & 3 & 3 & 7 & 4 & 11 & 19\\
+3 & 2 & 3 & 8 & 5 & 9 & 10\\
+3 & 3 & 3 & 10 & 7 & 12 & 19\\
+3 & 3 & 4 & 11 & 8 & 10 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lem}\label{lem:survive}
+After any $s=\beta-3$ additional positive tests on distinct endpoints in $W$, more than eight independent $k$-sets of $H[W]$ remain possible.
+\end{lem}
+\begin{proof}
+For $k\ge4$, take all transversals of the classes in $W$ and also $J\cap W$. There are at least $16,54,54,81,81$ transversals in the five rows, respectively. Each test excludes at most a fraction $1/4,1/6,1/6,1/9,1/9$, respectively. A test excluding $J\cap W$ excludes no transversal. The union bound gives the last column.
+
+
+For $k=3$ the anchors in $J$ are $w,r,b$, with $w\notin I$. The links are $xw$, one from each remaining member of $C_x$ to $r$ or $b$, both $r,b$ from each member of $C_z$, and $w$ and one of $r,b$ from each member of $C_u$. There are at least
+\[
+ ij\ell+(i-1)j+\ell+i+1
+\]
+independent triples. Count the transversals, then $w$ with one vertex each of $C_x-\{x\}$ and $C_z$, then $x$ with a member of $C_u$ and an available anchor, then $J\cap W$ and all replacements of a single anchor by a member of $C_x$.
+Any pair lies in at most $\ell+1$ triples. Two class vertices allow at most the third class and one anchor. For one class vertex and an anchor, inspection of the links permits at most one further class and one further anchor. Two anchors allow at most the $i$ vertices of $C_x$ and the third anchor. The table gives $\ell\ge\max(i,j)$ in every row. Subtracting $s(\ell+1)$ gives the penultimate column.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.50\linewidth}
+\centering\includegraphics[width=.97\linewidth]{core-9.pdf}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}
+\centering\small
+$\begin{array}{ccccc}
+uyz & uyt & uzx & utx & uxb\\
+vyz & vyt & vzx & vtx & vxb\\
+wyz & wyt & wyr & wrb & rxb
+\end{array}$
+\end{minipage}
+\caption{One possibility in the first row, with the 15 independent triples at right. Filled vertices belong to $J$, rings mark $I$, and thick edges are the three classes. Two further positives exclude at most six triples.}\label{fig:core}
+\end{figure}
+
+\subsection{Accounting for tests across components}\label{sec:project}
+A test outside $W$ might supply a clean helper for $W$. We show that the cost of doing so cannot rescue a tree of depth $D$.
+
+Each other component $V_i$ has as many complete bins as anchors in $I$, one bin per class. Apply Lemma \ref{lem:root} there with anchors in $I$. All strong bins span its anchors. Each vertex of its one weak bin, of size $m_i$, needs exactly one further link in $G_0$, necessarily to an anchor of another component, or there would be a cycle using different bins. Denote these tests by arrows out of $V_i$. There is no directed cycle among the outer components. Choosing the cycle arrows together with internal strong trees would give a cycle in a representative tree of $G_0$. Thus every path following these arrows reaches $W$. We have
+\[
+ D=|E(H)|+\beta+\sum_i m_i.
+\]
+
+Consider any prefix of the all-positive path from $G$ through $G_0$. Write $Q$ for its edges beyond $H$. Call the $\beta$ possible extra tests from Section \ref{sec:patterns} the tests from $W$, including any with one endpoint outside. Place $V_i$ in $Z$ once all its arrows have been tested and all lead to $W$ or to components already in $Z$. Use this rule recursively and call the remaining components $R$.
+
+
+For $i\in R$ let $l_i$ count tested arrows from $V_i$ to $W$ or $Z$. Then $l_i<m_i$. Let $\delta_i$ be 1 if any extra test points to an anchor of $V_i$ and 0 otherwise. The charge $c$ to the outer components and the balance $\rho$ are defined by
+\begin{equation}\label{eq:charge}
+ c=\sum_{i\in Z}m_i+\sum_{i\in R}(l_i+\delta_i),\qquad \rho=|Q|-c .
+\end{equation}
+The charges are disjoint. In particular, an incoming test charged at $R$ was not charged to its source. Thus $\rho$ is at least the number of tests from $W$ internal to $W$ or aimed at $Z$. The charge never falls as the prefix grows, since a component entering $Z$ was charged at most $m_i$ before entry. Consequently $\rho$ increases by at most one per test, even on simultaneous entries. At the end $\rho=\beta$. Choose the first prefix at or after $G$ with $\rho\ge\beta-3$. At most $\beta-3$ tests from $W$ are internal or aimed at $Z$. This follows by the unit increment bound, or, if the prefix is $G$ itself, by the bound of one in Section \ref{sec:patterns}.
+
+For each component of $Z$ choose one of its arrows. Following these choices routes every anchor in $Z$ to a specific anchor in $W$. Replace any test from $W$ to $Z$ by the corresponding pair in $W$. Its first endpoint is in $Y$ and its second in $I$, so this is a legal pair. By Lemma \ref{lem:survive} at least nine choices in $W$ survive. Extend each to $Z$ in reverse order of the arrows. If the chosen target is clean, take all local anchors as clean. Otherwise take one vertex from each bin, using the chosen source in the weak bin. All arrows test positive and all local anchors copy the label of the chosen target, as required by the replacements.
+
+In $R$, exclude the $l_i$ tested sources pointing to $W$ or $Z$. If $\delta_i=1$ or there are at least two bins, take one remaining vertex per bin and no anchor. The cost of these independent choices is at least $m_i-l_i-\delta_i$. The weak bin contributes $m_i-l_i-1$, and each other bin contributes at least one. With one bin and $\delta_i=0$ also allow the anchor, for $m_i-l_i+1$ choices of one clean vertex. Every tested edge is positive, and the total number of clean vertices is $g$.
+
+These costs add to the decision cost on $W$ and $Z$. Indeed, in each external set with a choice of one clean vertex, an adversary can discard a queried candidate as defective whenever at least two remain. This uses a test, loses only one choice and preserves all possibilities elsewhere. Any other binary query can at most halve the number of remaining possibilities on $W$ and $Z$ if the larger branch is kept. Thus at least $4+\sum_{i\in R}(m_i-l_i-\delta_i)$ tests remain. But the budget is
+\[
+ D-|E(H)|-|Q|=\beta-\rho+\sum_{i\in R}(m_i-l_i-\delta_i)
+ \le 3+\sum_{i\in R}(m_i-l_i-\delta_i).
+\]
+This contradiction proves Theorem \ref{thm:both}. \hfill$\square$

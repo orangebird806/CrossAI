@@ -2,7 +2,7 @@
 
 [**English PDF**](output/pdf/pair-testing-en.pdf) · [**中文版 PDF**](output/pdf/pair-testing-zh.pdf) · [中文概览](README.zh-CN.md) · [Prior results](literature.md) · [LaTeX](paper/) · [Lean](lean/PairTesting.lean)
 
-The papers open with a comparison of previous results and the claims proved here. Section 7 distinguishes mathematical proofs, Lean proofs and finite checks. Both versions use the same theorem numbers.
+The papers open with a comparison of previous results and the claims proved here. Section 8 distinguishes mathematical proofs, Lean proofs and finite checks. Both versions use the same theorem numbers.
 
 ## Results
 
@@ -16,7 +16,20 @@ $$
 L_\varepsilon=\max\left\{2d+B(d,g-1),\ F(n+\varepsilon,d)+B(d-1,g)\right\}.
 $$
 
-A block strategy attains this bound for $d\le2g$ and in further regimes described in Section 5. In the exact-count problem, the first gap between the displayed bound and our block upper bound occurs at $(37,25)$, where the optimum is 67 or 68. This gap does not rule out other strategies.
+A block strategy attains this bound for $d\le2g$ and in further regimes described in Section 5.
+
+## What changed in v3
+
+**Exactly 25 defectives among 37 require 68 tests. For 34 items and any count interval $[a,23]$ with $0\le a<23$, the answer is 63.**
+
+Theorem 11 improves the lower bound by one whenever the two adversaries give the same value below the block bound. Corollary 12 gives the exact optimum through $d\le 3g$, equivalently $d\le3n/4$. Put $h=\lfloor(g+\varepsilon)/2\rfloor$. In that range use $L_\varepsilon$ above, adding one in precisely these two cases.
+
+- $2g<d\le3g-3$ and $h=6$.
+- $d=3g$ and $h=9$.
+
+[Section 7](paper/equality-en.tex) gives the graph proof, outside the Lean formalization. [Lean](lean/PairTesting/Strip.lean) checks the arithmetic reduction and block budgets. [Independent checks](experiments/verify_equality.py) cover 152 link assignments and 127,392 single-test transitions. Use [blocks.bounds](experiments/blocks.py) for the improved bounds. The first remaining intervals are 173–174 for $(73,55)$ with exact counts and 164–165 for $(69,52)$ with interval counts.
+
+[Version 2, archived manuscript](https://github.com/orangebird806/MathAndComputerScience/blob/fcf02a71b4ceff41fd186940729e2179157e2298ba0e6c9b0bafa2903679f28f/group-testing/output/pdf/pair-testing-en.pdf)
 
 ## What changed in v2
 
@@ -36,6 +49,7 @@ Run the following from this directory. Lean uses the pinned 4.19.0 toolchain and
 python3 experiments/verify.py --through 20
 python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256
 python3 experiments/verify_extensions.py --through 10 --samples 5000
+python3 experiments/verify_equality.py --through 100
 ```
 
 | Claim or check | Where to look |

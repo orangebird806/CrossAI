@@ -5,7 +5,7 @@ TEXFLAGS = -halt-on-error -interaction=nonstopmode -file-line-error -no-shell-es
 .PHONY: all figure
 all: $(PAPERS)
 
-$(OUT)/pair-testing-%.pdf: pair-testing-%.tex extensions-%.tex style.tex refs.tex blocks-13.pdf gap-profile.pdf
+$(OUT)/pair-testing-%.pdf: pair-testing-%.tex extensions-%.tex equality-%.tex core-9.pdf style.tex refs.tex blocks-13.pdf gap-profile.pdf
 	mkdir -p $(OUT) $(TMP)
 	xelatex $(TEXFLAGS) -output-directory=$(TMP) $< > $(TMP)/run-$*.txt
 	xelatex $(TEXFLAGS) -output-directory=$(TMP) $< >> $(TMP)/run-$*.txt
@@ -14,3 +14,4 @@ $(OUT)/pair-testing-%.pdf: pair-testing-%.tex extensions-%.tex style.tex refs.te
 figure:
 	python3 figure.py
 	python3 gap_figure.py
+	python3 core_figure.py

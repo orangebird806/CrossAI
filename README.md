@@ -17,6 +17,7 @@ $$
 | Theorem 3 | With at least two clean items, two graph bounds and a block algorithm give the exact answer through $d\le 2n/3$, including an interval of possible counts. |
 | Theorems 6 and 8 | Two integer comparisons decide when the bounds coincide. If the graph of positive answers at the first drop to independence number $g=n-d$ partitions into $g$ cliques, the block upper bound is optimal within this class of trees. |
 | Theorem 10 | The ratio of the block cost to the unrestricted adaptive pair-only optimum is $1+O(n^{-2/3})$ uniformly in $d$. |
-| Remaining gap | For exactly 25 defectives out of 37, the bounds give 67 or 68 tests. |
+| Theorem 11 and Corollary 12 | The exact answer now extends through $d\le 3n/4$ with $g\ge2$. Exactly 25 defectives among 37 require **68** tests. An upper limit of 23 among 34 requires **63**. |
+| Remaining gap | The first unresolved exact count in these bounds is $(73,55)$, with 173 or 174 tests. |
 
-**Working manuscript v2.** The [manuscripts and supporting files](group-testing/) include the prior-work comparison, the status of the Lean 4 proofs, and independent exhaustive checks. This research manuscript has not been peer reviewed.
+**Working manuscript v3.** The [manuscripts and supporting files](group-testing/) include the prior-work comparison, the status of the Lean 4 proofs, and independent exhaustive checks. The new graph argument in Section 7 is a mathematical proof. Lean checks the parameter reduction and block budgets there. This research manuscript has not been peer reviewed.

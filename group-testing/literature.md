@@ -54,4 +54,8 @@ Together with Theorem 1(ii) and the option of reading $n-1$ labels this proves $
 
 Searches included the conjecture number and authors, unrestricted cutoff results, small or bounded queries, tests of fixed cardinality, pair testing, hidden-clique edge probes, learning a monotone disjunction by restricted queries, and Chinese equivalents of combinatorial group testing. Bibliographic and citation searches included OpenAlex records for the [2014 preprint](https://openalex.org/W2270299450) and the [1999 article](https://openalex.org/W2088027806). Coverage of older papers, theses, new preprints, and works indexed under other terminology is incomplete.
 
+## Graph structure used in version 3
+
+The recursive decomposition into monochromatic cuts in Section 7 uses Hoffman, Horn, Johnson and Owens, [Theorem 2 and the standard construction](https://cs.du.edu/~paulhorn/pap/rcf-jl.pdf#page=5). Bérczi and Schwarcz give the more general binary matroid statement in [Corollary 3](https://arxiv.org/pdf/2012.05037#page=3). The paper supplies a short proof for this application. The new argument combines two extremal completions at the critical test, then accounts for tests between components. The coloring results alone give no group-testing depth bound.
+
 [Back to the proof](README.md)

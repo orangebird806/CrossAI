@@ -182,3 +182,17 @@ def identify(n: int, d: int, ask: Oracle, loose: bool = False) -> set[int]:
                 goods.update(orient(c, x, ask) for c in blocks[2:])
                 return set(range(n)) - goods
     raise AssertionError("unreachable")
+
+
+def bounds(n: int, d: int, loose: bool = False) -> tuple[int, int]:
+    """Bounds on unrestricted pair-only trees including simultaneous equality.
+
+    Equal endpoints give the optimum. The function lower() remains the
+    original two-adversary bound L used to define the gap in Section 6.
+    """
+    lo = lower(n, d, loose)
+    hi = upper(n, d, loose)
+    g = n-d
+    if lo < hi and 2*d+turan(d, g-1) == linear(n, d, loose)+turan(d-1, g):
+        lo += 1
+    return lo, hi

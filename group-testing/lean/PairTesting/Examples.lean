@@ -1,7 +1,7 @@
 import PairTesting.Consequences
 
 /-!
-The first open comparisons of the two bounds. All arithmetic in these
+The first strict gaps between the original bounds. All arithmetic in these
 examples is checked by the kernel. The smaller cases use only the finite
 criterion and Theorem 3, not a search through arbitrary decision trees.
 -/

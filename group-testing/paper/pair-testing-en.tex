@@ -4,7 +4,7 @@
 \opentitle
 \begin{abstract}
 Each test of two distinct items reports whether at least one is defective. We determine the minimum worst-case depth of an adaptive identification tree when exactly $d$ of $n$ items are defective and $1\le d<n/2$. It is $\lfloor(n+3d)/2\rfloor-1$. This corrects Conjecture 4.4 of Cariolaro, Shen and Zhang. The smallest counterexample by population size has $(n,d)=(11,4)$ and needs ten tests instead of the conjectured eleven.
-Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. Two graph lower bounds and a block construction then give an exact formula up to $d=2n/3$ when $n-d\ge2$, including a version in which only an upper limit on the count is known. We characterize equality of the bounds, prove optimality for a class of openings and obtain a uniform approximation ratio $1+O(n^{-2/3})$.
+Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. For $n-d\ge2$ we obtain an exact formula through $d=3n/4$, also for an interval of possible counts. We prove that two graph bounds cannot both be tight in certain cases. In particular, 25 defectives among 37 items require 68 tests. Our block strategy has uniform approximation ratio $1+O(n^{-2/3})$.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Group testing, adaptive search, decision trees, extremal graphs.
 
@@ -29,7 +29,7 @@ Test model & Previous results & Results here\\
 \midrule
 One or two & The upper bound and cutoff in \cite{fkw} imply the exact-count formula. & We give the reduction and a proof that also handles disjoint positive pairs.\\
 Exactly two & \cite{csz} settles $d=1,2$ and conjectures a formula for larger $d$. & Theorem \ref{thm:sparse} gives the optimum and classifies all equality cases.\\
-Dense or uncertain count & \cite{csz} treats $g=1,2$. Section 4.2 of \cite{bgpv} bounds adaptive search with bounded pools. & Theorem \ref{thm:main} gives one formula for $d\le 2g$ and bounds beyond that range.\\
+Dense or uncertain count & \cite{csz} treats $g=1,2$. Section 4.2 of \cite{bgpv} bounds adaptive search with bounded pools. & Theorems \ref{thm:main} and \ref{thm:both} give lower bounds. Corollary \ref{cor:strip} settles $d\le3g$.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -178,6 +178,8 @@ Merging the first two entries or decrementing the last again gives a balanced ve
 \end{proof}
 
 \input{extensions-en}
+\input{equality-en}
+\clearpage
 
 \section{Formal scope and independent checks}\label{sec:verification}
 The Lean 4.19.0 formalization uses the standard library. Labels are Booleans and a strategy is a binary tree with a pair at each internal node. All nodes must be legal. Equal transcripts for two admissible inputs must imply equal labels on the population. This is equivalent to assigning the unique correct output to every reachable leaf.
@@ -211,14 +213,18 @@ We replayed the block strategy for all 171 parameter pairs with $3\le n\le20$ an
 
 For Lemma \ref{lem:missing}, a separate minimax search accepts the claimed depth and rejects one less in 256 cases covering both promises and all unordered block sizes up to ten items. On 10,000 further instances, \eqref{eq:test} agrees with integer minimization.
 
-To reproduce the checks, run the following from the \project{} directory.
+The proof of Theorem \ref{thm:both} is mathematical. Lean checks the arithmetic reduction and block budgets in Corollary \ref{cor:strip}. Independently, we enumerated all 152 link assignments in the three-anchor calculation and checked \eqref{eq:charge} on 127,392 single-test transitions for three outer components of sizes $m_i=2,3$. These include 5,248 simultaneous closures. Scanning both bounds through $n=100$ leaves $(73,55)$ as the first unresolved exact count, with 173 or 174 tests. For intervals it leaves $(69,52)$ with 164 or 165 tests.
+
+Run the following from the \project{} directory.
 \begin{quote}\small
 \verb|(cd lean && lake build)|\\
 \verb|python3 experiments/verify.py --through 20|\\
 \verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|\\
-\verb|python3 experiments/verify_extensions.py --through 10 --samples 5000|
+\verb|python3 experiments/verify_extensions.py --through 10 --samples 5000|\\
+\verb|python3 experiments/verify_equality.py --through 100|
 \end{quote}
 
+\clearpage
 \appendix
 \section{Exact cost given disjoint positive pairs}\label{sec:app}
 We give a second proof verified in Lean. It adapts the disjoint-pair adversary from \cite[\S4]{fkw}, changes its rules on free items and records whether a clean helper is available.

@@ -1,5 +1,5 @@
 import PairTesting.Conditioned
-import PairTesting.Examples
+import PairTesting.Strip
 
 namespace PairTesting
 
@@ -75,6 +75,8 @@ theorem minimal_counterexample {n d : Nat} (hd : 3 ≤ d) (h : d ≤ n/2 - 1)
 #print axioms interval_certified
 #print axioms gap37
 #print axioms gap34
+#print axioms Blocks.strip_cases
+#print axioms Blocks.strip_budget
 #print axioms all_before_37
 #print axioms all_before_34
 #print axioms Graph.lower_exact
