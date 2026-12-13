@@ -1,0 +1,80 @@
+% Two independent manuscripts share notation, typography and bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,graphicx,xcolor,caption,fancyhdr}
+\setmainfont{Latin Modern Roman}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\ifzh
+  \usepackage{xeCJK}
+  \setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+  \renewcommand{\proofname}{证明}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\abstractname}{摘要}
+  \linespread{1.16}
+  \setlength{\parindent}{2em}
+  \newcommand{\arttitle}{每次恰测两件的自适应群测问题}
+  \newcommand{\running}{双件自适应群测的精确界}
+  \newcommand{\pubdate}{2026 年 12 月 14 日}
+  \newcommand{\draftname}{研究手稿 v1}
+\else
+  \linespread{1.022}
+  \newcommand{\arttitle}{Exact bounds for adaptive group testing with pairs}
+  \newcommand{\running}{Adaptive group testing with pairs}
+  \newcommand{\pubdate}{14 December 2026}
+  \newcommand{\draftname}{Preprint v1}
+\fi
+\definecolor{linkink}{HTML}{174D72}
+\usepackage[unicode,colorlinks,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  bookmarksnumbered,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={\arttitle},pdfauthor={},pdfsubject={Combinatorial group testing}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\running}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\newcommand{\opentitle}{%
+  \thispagestyle{start}
+  \begin{center}
+    {\LARGE\bfseries \arttitle\par}\vspace{8pt}
+    {\small\draftname\qquad\pubdate\par}
+  \end{center}\vspace{-1mm}}
+\newcommand{\pair}{M^{[2]}}
+\newcommand{\sing}{M^{[\le 2]}}
+\newcommand{\PP}{P_{\varepsilon}}
+\newcommand{\FL}{F_{\varepsilon}}
+\newcommand{\hh}{h_{\varepsilon}}
+\newcommand{\LL}{L_{\varepsilon}}
+\newcommand{\AAe}{A_{\varepsilon}}
+\newcommand{\UU}{U_{\varepsilon}}
+\newcommand{\Z}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Ce}[1]{\left\lceil #1\right\rceil}
+\theoremstyle{definition}
+\ifzh
+  \newtheorem{theorem}{定理}
+  \newtheorem{prop}[theorem]{命题}
+  \newtheorem{lem}[theorem]{引理}
+  \newtheorem{cor}[theorem]{推论}
+  \newtheorem{exmp}[theorem]{例}
+\else
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{prop}[theorem]{Proposition}
+  \newtheorem{lem}[theorem]{Lemma}
+  \newtheorem{cor}[theorem]{Corollary}
+  \newtheorem{exmp}[theorem]{Example}
+\fi
+\renewcommand{\qedsymbol}{\(\square\)}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\project}{\href{https://github.com/orangebird806/MathAndComputerScience/tree/research/group-testing/group-testing}{\texttt{group-testing}}}
+\newcommand{\tg}[1]{\texttt{#1}}

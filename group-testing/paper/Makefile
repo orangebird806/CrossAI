@@ -1,0 +1,15 @@
+OUT = ../output/pdf
+TMP = ../tmp/pdfs
+PAPERS = $(OUT)/pair-testing-zh.pdf $(OUT)/pair-testing-en.pdf
+TEXFLAGS = -halt-on-error -interaction=nonstopmode -file-line-error -no-shell-escape
+.PHONY: all figure
+all: $(PAPERS)
+
+$(OUT)/pair-testing-%.pdf: pair-testing-%.tex style.tex refs.tex blocks-13.pdf
+	mkdir -p $(OUT) $(TMP)
+	xelatex $(TEXFLAGS) -output-directory=$(TMP) $< > $(TMP)/run-$*.txt
+	xelatex $(TEXFLAGS) -output-directory=$(TMP) $< >> $(TMP)/run-$*.txt
+	cp $(TMP)/pair-testing-$*.pdf $@
+
+figure:
+	python3 figure.py

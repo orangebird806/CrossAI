@@ -1,0 +1,40 @@
+# 每次恰测两件的自适应群测问题
+
+[**中文论文**](output/pdf/pair-testing-zh.pdf) · [**英文论文**](output/pdf/pair-testing-en.pdf) · [前人结果逐条对照](literature.md) · [论文源码](paper/) · [Lean 证明](lean/PairTesting.lean)
+
+手稿第一页对照前人结果和本文结论。第 6 节说明哪些结论已经过机器验证，附录 B 解释为什么其他模型的定理不能直接解决本题。
+
+## 已有结果与本文结论
+
+有 $n$ 件物品。每次必须选择两件不同的物品，检测结果只说明其中是否至少有一件次品。初始没有已知合格品。允许根据之前的回答选取下一对，要求在所有可能的输入上准确找全次品。
+
+| 结论 | 已有结果和本稿的关系 |
+| --- | --- |
+| 允许单测 | 记 $F(n,d)=\lfloor(n+3d)/2\rfloor-1$。恰有 $1\le d<n$ 件次品时，最优值 $\min\{n-1,F(n,d)\}$ 可从 [Fischer、Klasner 和 Wegener 的定理 1(ii) 和 3](literature.md#the-1997-report-and-its-exact-consequence) 推出。本文也沿用了他们的阳性对拆分和对手策略。 |
+| 每次恰测两件 | 定理 1 证明 $1\le d<n/2$ 时的最优值为 $F(n,d)$。在 [2014 年猜想 4.4](https://arxiv.org/pdf/1407.3631#page=6) 的范围内，仅当 $d=3$ 或 $d=4$ 且 $n$ 是偶数时，原猜想成立。 |
+| 次品较多，或只知道数量区间 | 定理 3 给出两个一般下界。至少有两件合格品且 $d\le2n/3$ 时，本文的分块算法达到下界。第 5 节列出其他可以确定最优值的情形。 |
+
+**最小反例是 11 件中有 4 件次品。** 原猜想预测 11 次，实际最优值为 10 次。若换成 10 件中有 4 件次品，恰测两件仍需 10 次，允许单测却只需 9 次。这种差距说明为何还需要一个适用于严格双件测试的下界。
+
+设 $g=n-d\ge2$。恰有 $d$ 件次品时取 $\varepsilon=0$，次品数在 $[a,d]$ 内且 $0\le a<d$ 时取 $\varepsilon=1$。将 $m$ 个顶点尽量均匀地分成 $r$ 个团，边数记作 $B(m,r)$。定理 3 的下界为
+
+$$
+L_\varepsilon=\max\left\{2d+B(d,g-1),\ F(n+\varepsilon,d)+B(d-1,g)\right\}.
+$$
+
+恰有 25 件次品、共 37 件物品时，目前这两个下界与分块上界只能将答案缩小到 67 或 68 次。
+
+## 复核
+
+在本目录运行以下命令。Lean 工程固定为 4.19.0，Python 程序只需要 3.10 及以上版本的标准库。
+
+```sh
+(cd lean && lake build)
+python3 experiments/verify.py --through 20
+python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256
+```
+
+- [Lean 入口](lean/PairTesting.lean)列出猜想全域、最小反例及已知阳性对的定理和公理依赖。[图论下界](lean/PairTesting/GraphLower.lean)覆盖所有 $g\ge2$。分块上界见正文第 4、5 节。
+- [独立搜索](experiments/exhaustive.py)不调用论文公式。它对 $(11,4)$ 排除了深度 9，并找到深度 10 的策略。
+- [开局算法](experiments/pairs.py)回放了 923,079 个输入。[分块算法](experiments/blocks.py)在两种计数条件下总计回放了 19,922,697 个输入。完整复核需要几分钟。
+- 运行 `make -C paper` 可重建两份 PDF。需要 XeLaTeX、xeCJK、Latin Modern 和 Noto CJK 字体。矢量插图随源码提供。

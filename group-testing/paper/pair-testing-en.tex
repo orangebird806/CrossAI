@@ -1,0 +1,283 @@
+\newif\ifzh\zhfalse
+\input{style}
+\begin{document}
+\opentitle
+\begin{abstract}
+Each test of two distinct items reports whether at least one is defective. We determine the minimum worst-case depth of an adaptive identification tree when exactly $d$ of $n$ items are defective and $1\le d<n/2$. It is $\lfloor(n+3d)/2\rfloor-1$. This corrects Conjecture 4.4 of Cariolaro, Shen and Zhang. The smallest counterexample by population size has $(n,d)=(11,4)$ and needs ten tests instead of the conjectured eleven.
+Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. Two graph lower bounds and a block construction then give an exact formula up to $d=2n/3$ when $n-d\ge2$, including a version in which only an upper limit on the count is known.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Group testing, adaptive search, decision trees, extremal graphs.
+
+\section{Introduction and main results}
+A population of $n$ labeled items contains exactly $d$ defectives. Each query specifies two distinct items and returns the Boolean OR of their defect indicators. A positive answer means at least one is defective. The algorithm may reuse items and adapt each query to all earlier answers. No clean item is supplied. The goal is to identify all labels without error. Write $\pair(d,n)$ for the minimum worst-case number of tests. Set
+\begin{equation}\label{eq:F}
+ g=n-d,\qquad F(n,d)=\Z{\frac{n+3d}{2}}-1=2d+\Z{\frac g2}-1.
+\end{equation}
+\begin{theorem}[Correction to Conjecture 4.4]\label{thm:sparse}
+For $1\le d<n/2$, $\pair(d,n)=F(n,d)$. In the range $3\le d\le\lfloor n/2\rfloor-1$ of \cite[Conjecture 4.4]{csz}, the conjectured equality holds precisely when $d=3$ or when $d=4$ and $n$ is even.
+\end{theorem}
+The upper bound in \cite[Theorem 4.3]{csz} remains valid. Its excess over the optimum is
+\begin{equation}\label{eq:gap}
+ \Ce{n/2}+2d-3-F(n,d)=\Ce{\frac{d+(n\bmod 2)}{2}}-2.
+\end{equation}
+The excess is unbounded as $d$ grows. We distinguish three statements.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{0.18\linewidth}L{0.36\linewidth}L{0.374\linewidth}@{}}
+\toprule
+Test model & Previous results & Results here\\
+\midrule
+One or two & The upper bound and cutoff in \cite{fkw} imply the exact-count formula. & We give the reduction and a proof that also handles disjoint positive pairs.\\
+Exactly two & \cite{csz} settles $d=1,2$ and conjectures a formula for larger $d$. & Theorem \ref{thm:sparse} gives the optimum and classifies all equality cases.\\
+Dense or uncertain count & \cite{csz} treats $g=1,2$. Section 4.2 of \cite{bgpv} bounds adaptive search with bounded pools. & Theorem \ref{thm:main} gives one formula for $d\le 2g$ and bounds beyond that range.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{From singleton access to genuine pairs}\label{sec:singles}
+\subsection{A consequence of the earlier cutoff theorem}
+Let $\sing(d,n)$ denote the optimum when singletons and pairs are allowed. We record explicitly the consequence of the technical report by Fischer, Klasner and Wegener. We will also use their positive-pair splitting rule and their adversary based on disjoint positive pairs.
+\begin{prop}[Consequence of \cite{fkw}]\label{prop:old}
+If $1\le d<n$, then $\sing(d,n)=\min\{n-1,F(n,d)\}$.
+\end{prop}
+\begin{proof}
+Reading all but one item costs $n-1$ tests. Theorem 1(ii) of \cite{fkw} gives the alternative upper bound $F(n,d)$ using tests of size at most two, and Theorem 3 there gives the lower bound $n-1$ for $n\le3d$.
+
+For $n>3d$, answer the first $q=\lceil(n-3d)/2\rceil$ queries negatively. At least $m=n-2q\in\{3d-1,3d\}$ items are untouched. Restrict all defectives to any $m$ of them. At every step at least two inputs are still possible. Subsequent tests involve at most two of these $m$ items. Theorem 3 of \cite{fkw} thus forces $m-1$ further tests. The total is at least $n-q-1=F(n,d)$.
+\end{proof}
+
+Leu \cite[Lemma 2.8 and Proposition 3.8]{leu} also obtains the same numerical upper bound when $n\ge3d+1$ in the unrestricted model. Aldridge \cite[Algorithms 4 and 5]{ald} discusses the splitting step in an asymptotic rate analysis. Eppstein et al.\ \cite{pair} study a related predicate and count parallel rounds. We charge for each query. Our results leave open the Hu--Hwang--Wang conjecture for tests of arbitrary sizes \cite[Open Problem 8]{survey}.
+
+\subsection{The smallest counterexample}
+A clean helper $z$ lets us read $a$ by querying $\{a,z\}$. Given a positive pair $\{a,b\}$, read $a$. If $a$ is clean then $b$ is defective. Otherwise $a$ is defective and we return the unresolved $b$ to the pool. Either way this identifies one defective.
+\begin{proof}[Upper bound in Theorem \ref{thm:sparse}]
+Start with disjoint pairs. If the first $d$ are all positive, each contains exactly one defective. There is an untouched clean item since $n>2d$. Use it to orient the pairs in $d$ further tests, for a total of $2d\le F(n,d)$.
+
+If the first negative follows $p<d$ positives, take a helper from the negative pair. Process the $p$ positives as above. At most $n-2-p$ items remain, with exactly $d-p$ defectives. The upper bound follows from Proposition \ref{prop:old} and
+\[
+ 2p+1+F(n-2-p,d-p)=F(n,d).
+\]
+A residual instance with all labels determined needs no queries.
+\end{proof}
+For $(n,d)=(11,4)$, four positives cost eight tests in total. Otherwise $p\le3$ and we have spent $2p+1$ tests with at most $9-2p$ left to pay. Proposition \ref{prop:old} rules out nine tests. Equation \eqref{eq:gap} shows that no smaller population in the conjecture's domain is a counterexample.
+
+The need for a stronger lower bound is visible at $(10,4)$. Here singletons give nine tests while Theorem \ref{thm:sparse} gives ten for pairs alone. For $2d<n\le3d-2$ the difference between the optima is $\lfloor(3d-n)/2\rfloor$. The argument below accounts for this gap.
+
+\section{A common formula and two lower bounds}\label{sec:lower}
+Let $\varepsilon=0$ denote the exact-count promise. Let $\varepsilon=1$ allow any count in a specified interval $[a,d]$, where $0\le a<d$. Now $g=n-d$ is the minimum number of clean items. Write $\PP(n,d)$ for the pair-only optimum, suppressing $a$. For $\varepsilon=1$ the upper bounds allow every count up to $d$, and the lower bounds use only $d-1$ and $d$. Hence each interval has the same answer in the range of equality. Put
+\[
+ \hh=\Z{\frac{g+\varepsilon}{2}},\qquad
+ \FL(n,d)=F(n+\varepsilon,d)=2d+\hh-1.
+\]
+For $r\ge1$, the number of edges in a union of $r$ balanced cliques on $m$ vertices, allowing empty cliques, is
+\begin{equation}\label{eq:B}
+ B(m,r)=r\binom{q}{2}+qs,\qquad m=qr+s,\quad 0\le s<r.
+\end{equation}
+A graph of independence number at most $r$ has at least $B(m,r)$ edges. Indeed, remove a maximal independent set. Each remaining vertex has a neighbor in the set. Repeating this counts at least $\sum_{i\ge1}\max\{m-ir,0\}=B(m,r)$ distinct edges. This is the complement form of Turán's theorem.
+
+\begin{theorem}[Exact range and general lower bounds]\label{thm:main}
+Let $d\ge1$ and $g=n-d\ge2$. Define
+\begin{align}
+ D(n,d)&=2d+B(d,g-1),\label{eq:D}\\
+ \AAe(n,d)&=\FL(n,d)+B(d-1,g),\label{eq:A}\\
+ \LL(n,d)&=\max\{D(n,d),\AAe(n,d)\}.\label{eq:L}
+\end{align}
+Then $\PP(n,d)\ge\LL(n,d)$. Equality holds whenever $d\le 2g$, equivalently $d\le2n/3$.
+\end{theorem}
+For $d<g$ both $B$ terms vanish, giving Theorem \ref{thm:sparse} and its interval version. At $d=g\ge2$ the exact-count answer is $2d+\max\{1,\lfloor d/2\rfloor-1\}$. With an exact count and $g=1$ every answer is positive, so identification is impossible. At $g=2$ the unique clean pair takes $\binom n2-1$ queries in the worst case, in agreement with \cite[Propositions 2.6 and 2.7]{csz}.
+
+\begin{lem}[A unique independent set]\label{lem:unique}
+If an $n$-vertex graph has exactly one independent set $I$ of size $b\ge2$, it has at least $2(n-b)+B(n-b,b-1)$ edges.
+\end{lem}
+\begin{proof}
+Each vertex outside $I$ has at least two neighbors in $I$. Otherwise one could substitute that vertex for its only neighbor, or for any member if there is no neighbor. The graph outside $I$ has no independent set of size $b$. Sum the two edge bounds.
+\end{proof}
+\begin{proof}[Lower bound \eqref{eq:D}]
+Make the items vertices and the positive pairs edges. The clean items form an independent set. Answer positively whenever some independent $g$-set is consistent with that answer. Otherwise every independent $g$-set contains both endpoints, so a negative answer eliminates none of them. A correct leaf leaves a unique independent $g$-set. Apply Lemma \ref{lem:unique}. Repeated queries can only add to the cost.
+\end{proof}
+
+\subsection{Keeping one extra clean item}
+For $n=20,d=12$, the preceding argument gives 29 tests. The second bound gives 30. The idea is to keep auxiliary sets with one extra clean item, so that deleting a single vertex can produce several genuine inputs with the same history.
+
+\begin{proof}[Lower bound \eqref{eq:A}]
+Let $H$ consist of the positive pairs so far. Use all independent $(g+1)$-sets of $H$ as auxiliary candidates. Whenever one allows a positive answer, give that answer and add the edge. Otherwise answer negatively. Let $P$ be the set of endpoints of all previous negative answers. Every auxiliary candidate contains $P$, and some auxiliary candidate always remains. As long as $|P|\le g-1$, we can delete one vertex outside $P$ from any candidate in at least two ways. Both genuine inputs have $g$ clean items and agree with the transcript. The algorithm cannot yet stop.
+
+Consider the first query for which the rule would bring $|P|$ to at least $g$. It must occur in a finite tree. Pause before answering it. Let $Q$ be its endpoints outside $P$, put $t=|Q|\in\{1,2\}$ and $C=P\cup Q$. Every auxiliary candidate contains $C$. The preceding tests include $m$ positive and at least $\lceil |P|/2\rceil$ negative answers. Set
+\[
+ R=2(d-1)+B(d-1,g).
+\]
+We must force a total of at least $R+\hh+1$ queries.
+
+\smallskip\noindent\textbf{Case 1.} $|C|=g+1$. Then $t=2$, $|P|=g-1$, and the auxiliary candidate is unique. Lemma \ref{lem:unique} gives $m\ge R$. Answer the current query positively. Deleting either member of $Q$ from $C$ gives two genuine possibilities, requiring one further test. The total is at least $R+\lceil(g-1)/2\rceil+2\ge R+\hh+1$.
+
+\smallskip\noindent\textbf{Case 2.} $|C|=g$. The auxiliary candidates are precisely $C\cup\{v\}$ for $v$ in a set $X$ of size $q\ge1$. Join one fixed member of $C$ to all but one of the vertices of $X$. The resulting graph has a unique independent $(g+1)$-set. By Lemma \ref{lem:unique},
+\begin{equation}\label{eq:reserve}
+ m+q-1\ge R .
+\end{equation}
+A positive answer to the current query preserves all clean sets $(C\setminus\{u\})\cup\{v\}$ with $u\in Q$ and $v\in X$. These require at least $(q-1)+(t-1)$ further tests. To see this, retain a Cartesian product of possible values for $u$ and $v$. While two or more values of $v$ remain, a test touching just one of them can be answered positively by discarding that value. A test on two of them is always positive. Other tests can at most distinguish the two values of $u$. The sum of the two set sizes thus decreases by at most one per test.
+
+When $\varepsilon=1$, a negative answer can instead preserve $C$ and every $C\cup\{v\}$. On the input $C$ the algorithm must exclude all $q$ extensions, and one test can distinguish $C$ from at most one extension. Taking the harder available branch and using \eqref{eq:reserve}, the total is at least
+\[
+ m+\Ce{\frac{g-t}{2}}+1+(q-1)+\max\{t-1,\varepsilon\}
+ \ \ge\ R+1+\hh .
+\]
+The last inequality follows by substituting $t=1,2$. All inputs used to force the remaining tests satisfy the original promise.
+\end{proof}
+
+\section{A matching upper bound by blocks}\label{sec:blocks}
+Partition the items into $g$ nonempty blocks of sizes $1+x_i$, where $\sum_i x_i=d$. Start with one vertex per block. Add one vertex at a time to its block, testing it against the older vertices of that block in succession. The last addition is to block $j$ with $x_j\ge1$. If no negative answer has occurred, choose two distinct blocks $u,v$ for cross tests. Define
+\begin{equation}\label{eq:hit}
+ H_\varepsilon(x,j)=\FL(n,d)+\sum_{i=1}^g\binom{x_i-\mathbf1_{i=j}}2,\qquad
+ K(x,u,v)=2d+\sum_{i=1}^g\binom{x_i}2+x_ux_v.
+\end{equation}
+\begin{prop}[Cost of a partition]\label{prop:partition}
+At most
+$\max\{H_\varepsilon(x,j),K(x,u,v)\}$ tests suffice.
+\end{prop}
+
+\begin{proof}
+\textbf{An internal test is negative.}
+With a clean helper, an unstructured population of $m$ items with exactly or at most $r\ge1$ defectives can be solved within $\min\{m-1+\varepsilon,\FL(m,r)\}$ tests, for the corresponding $\varepsilon$. For completeness, if $m+\varepsilon\le3r$, read the items one by one, saving the last read if the count is exact. Otherwise test a pair. A negative answer removes two items. After a positive answer read one endpoint, removing at least one item and decreasing $r$ by one. The two cases decrease $\FL$ by at least one and two, respectively. Stop if the upper limit reaches zero or no items remain. This proves the bound by induction.
+
+Suppose the first negative occurs as we add a vertex to a block with $s$ older vertices. Let the other block sizes be $b_1,\ldots,b_c$, counting all other unassigned vertices as singleton blocks. Thus $c\ge g-1$. This addition costs at most $s$ tests. The two negative endpoints are clean. The other $s-1$ older vertices must be defective. The remaining $m=n-s-1$ items have count or upper limit $r=d-s+1$.
+
+Each remaining block has at most one clean vertex. Read its items using the helper until a clean item is found or one unread item remains. This takes at most $k=\sum_i(b_i-1)=m-c$ tests in total. It accounts for exactly $k$ defectives, possibly also certifying some clean items. Since $r-k=c-g+2\ge1$, use the preceding finishing bound on at most $m-k$ items. Including all previous queries, the total is at most
+\begin{align*}
+ &\sum_i\binom{b_i}{2}+\binom{s}{2}+s+k+\FL(m-k,r-k)\\
+ &\qquad=\FL(n,d)+\sum_i\binom{b_i-1}{2}+\binom{s-1}{2}.
+\end{align*}
+The binomial terms on the right describe the state just before this addition. Their sum never decreases as blocks grow. Immediately before the last addition it is the extra term in $H_\varepsilon$ in \eqref{eq:hit}.
+
+\smallskip\noindent\textbf{All internal tests are positive.}
+Every block has at most one clean item and the population has at least $g$ clean items. Thus each block has exactly one. Among the pairs crossing blocks $u,v$ there is a unique negative pair. Test all but one if necessary and infer the last possibility. With a clean helper available, find the clean item in each other block separately. The total is at most
+\[
+ \sum_i\binom{1+x_i}{2}+(1+x_u)(1+x_v)-1+\sum_{i\ne u,v}x_i
+ =K(x,u,v).\qedhere
+\]
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{blocks-13.pdf}
+\caption{Thirteen items with eight defectives. The five blocks have sizes $2,2,3,3,3$. The 11 solid edges are internal tests. If all are positive, query at most three dashed edges. If these too are positive, items 2 and 4 are clean. The other three blocks cost at most two tests each, for a total of 20.}
+\label{fig:example}
+\end{figure}
+For Figure \ref{fig:example}, make the last addition to a triple. The first case of the construction then costs at most 19. The other case gives 20, matching \eqref{eq:D}.
+
+\begin{proof}[Upper bound in Theorem \ref{thm:main}]
+For $g=2$, take $x=(0,d)$, add last to the second block and cross the two blocks. Then $H_\varepsilon\le K=2d+\binom d2=D$ for all $d$.
+
+Suppose $g\ge3$. To obtain $H_\varepsilon=\AAe$ it suffices that decrementing $x_j$ balances the $g$ entries. To obtain $K=D$ it suffices that merging $x_u,x_v$ balances the resulting $g-1$ entries, since
+$\binom{x_u}2+\binom{x_v}2+x_ux_v=\binom{x_u+x_v}2$.
+For $1\le d\le2g-1$, distribute $d$ as evenly as possible among $g$ entries. Merge the two smallest and use a largest remaining entry for the last addition. Decrementing a largest entry preserves balance. The original entries are in $\{0,1\}$ or $\{1,2\}$. In either case merging the two smallest leaves entries differing by at most one.
+For $d=2g$, use
+\[
+ (x_1,\ldots,x_g)=(1,\underbrace{2,\ldots,2}_{g-2},3).
+\]
+Merging the first two entries or decrementing the last again gives a balanced vector. This attains both target budgets. Theorem \ref{thm:sparse} follows from $d<g$ and \eqref{eq:gap}.
+\end{proof}
+
+\section{Further regimes and a remaining gap}\label{sec:gap}
+For $g\ge3$ choose $0\le t\le d-1$. Split $t$ extra vertices evenly between the first two blocks and $d-t$ evenly among the other $g-2$ blocks. Cross the first two and make the last addition to a largest of the other blocks. Proposition \ref{prop:partition} gives
+\begin{align}
+ \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
+ J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
+ K(t)&=2d+\binom t2+B(d-t,g-2).\notag
+\end{align}
+Both functions have nondecreasing first differences. Their maximum is discrete convex as well, so binary search finds a minimizing $t$ without enumerating decision trees.
+
+\begin{cor}[Fixed number of clean items]\label{cor:dense}
+Let $g\ge3$ and $q=\lfloor d/(g-1)\rfloor\ge1$. If $q+\lfloor q^2/4\rfloor\ge\hh$, then $\PP(n,d)=D(n,d)$.
+\end{cor}
+\begin{proof}
+Take $t=q$ in \eqref{eq:opt}. Then $K(q)=D$. By \eqref{eq:B},
+\[
+ K(q)-J(q)=1-\hh+\Z{q^2/4}+\Z{\frac{d-q-1}{g-2}}
+ \ge q+\Z{q^2/4}-\hh\ge0 .\qedhere
+\]
+\end{proof}
+Conversely, if $d/g$ stays bounded as $g$ grows, split $d-1$ evenly among $g$ entries, increment one entry and add to that block last. Then $H_\varepsilon=\AAe$. For any two other blocks the difference $K-\AAe$ is a bounded term minus $\hh$, so eventually $\PP=\AAe$.
+
+For exact counts, evaluating \eqref{eq:L} and \eqref{eq:opt} in order of increasing $n$ gives their first gap at $(37,25)$. Here $g=12$, $D=A_0=67$, and $t=3,4$ give $(J,K)=(68,67),(67,68)$ respectively. Convexity gives $U_0=68$. These bounds establish only $67\le\pair(25,37)\le68$. A general tree can interleave internal and cross tests. The block construction alone cannot exclude depth 67.
+
+\section{Formal scope and independent checks}\label{sec:verification}
+The Lean 4.19.0 formalization uses the standard library. Labels are Booleans and a strategy is a binary tree with a pair at each internal node. All nodes must be legal. Equal transcripts for two admissible inputs must imply equal labels on the population. This is equivalent to assigning the unique correct output to every reachable leaf.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{.375\linewidth}L{.576\linewidth}@{}}
+\toprule
+Claim & Evidence and scope\\
+\midrule
+Theorem \ref{thm:sparse}, \eqref{eq:gap}, minimality & Lean proofs and an independent minimax search for $(11,4)$\\
+Proposition \ref{prop:old}, intervals and known positive pairs & Lean proofs, with $2d<n$ for the pair-only statements in the appendix\\
+Both lower bounds in Theorem \ref{thm:main} & Lean proofs for every $d\ge1$ and $g\ge2$\\
+Block bound, \eqref{eq:opt} and Corollary \ref{cor:dense} & Proofs in Sections \ref{sec:blocks}--\ref{sec:gap} and finite program checks\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The independent search encodes the candidate family by a bit set. It enumerates every informative legal test and requires both answer branches to fit the remaining depth. Apart from memoization and discarding constant tests, it prunes only by binary leaf capacity. It imports neither the formula nor the strategy. For $(11,4)$ it rejects depth 9 and accepts depth 10. The strategy in Section \ref{sec:singles} has the following distribution on all 330 inputs.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tests & 6 & 7 & 8 & 9 & 10\\
+\midrule
+Inputs & 1 & 26 & 118 & 143 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We replayed the block strategy for all 171 parameter pairs with $3\le n\le20$ and $1\le d\le n-2$. This gives 2,096,901 inputs with exact counts and 17,825,796 with upper limits. The replay checks legal tests, deterministic actions at identical histories, correct outputs and worst-case depths. These finite checks test the implementation. The general bounds have separate proofs.
+
+To reproduce the checks, run the following from the \project{} directory.
+\begin{quote}\small
+\verb|(cd lean && lake build)|\\
+\verb|python3 experiments/verify.py --through 20|\\
+\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|
+\end{quote}
+
+\appendix
+\section{Exact cost given disjoint positive pairs}\label{sec:app}
+We give a second proof verified in Lean. It adapts the disjoint-pair adversary from \cite[\S4]{fkw}, changes its rules on free items and records whether a clean helper is available.
+
+Among $m$ active items, exactly $r<m$ are defective and $p\le r$ disjoint designated pairs are positive. Other active items are free. Labels outside the active population are fixed. Write $u=m-r$. A state is locked if singletons are forbidden and all outside items are defective. Define
+\begin{equation}\label{eq:score}
+ V(m,r,p)=
+ \begin{cases}
+ r,&p=r,\\
+ F(m,r)-p,&p<r\text{ and locked},\\
+ \min\{m-1,F(m,r)-p\},&p<r\text{ and unlocked}.
+ \end{cases}
+\end{equation}
+
+\begin{prop}\label{prop:matching}
+With the designated positives supplied for free, singleton access gives the unlocked score as the optimal remaining cost. With pairs alone, no outside helper and $2r<m$, the optimum is the locked score. For a count in $[a,r]$ with $0\le a<r$, replace $m$ by $m+1$ in the score. The latter promise also allows $r=m$ when singletons are available.
+\end{prop}
+\begin{proof}
+For the upper bound, start the strategy of Section \ref{sec:singles} with the $p$ pairs already recorded. With singleton access one can also read items individually. If $p=r$, only the orientations remain. For intervals use the finishing rule of Section \ref{sec:blocks}.
+
+The interval lower bound reduces to the exact count on one extra free item. Ignore the extra item. There are $r$ or $r-1$ defectives in the original population and the specified pairs are still positive. The remaining labels determine the ignored label.
+
+For the exact lower bound retain all inputs in the current state. When $r>0$ at least two inputs remain. If a pair is designated, give it exactly one defective and reverse its orientation. The remaining $m-2$ items can accommodate $r-1$ defectives hitting the other $p-1$ pairs. With no designated pair, swap a defective and a clean item. Thus a correct leaf has score zero. We show that a query can always be answered with a loss of at most one.
+
+\smallskip\noindent\textbf{Constant queries and designated endpoints.}
+Keep the state for a constant answer. If the query touches a designated endpoint, fix that item as defective and release its mate. Answer positively. Each of $m,r,p$ drops by one, so the score drops by one. This includes tests crossing two designated pairs.
+
+\smallskip\noindent\textbf{Reading a free item.}
+This requires an unlocked state. When $p=r$ all free items are clean. Otherwise, if $u\ge2$, remove the item as clean. Each term of the minimum loses at most one. If $u=1$, remove it as defective to retain the last clean item. The score changes from $r$ to $r-1$.
+
+\smallskip\noindent\textbf{Two distinct free items.}
+For $p=r$ the answer is fixed. If $p=r-1$ and $u\ge3$, answer negatively, remove both items and unlock. The new $F-p$ is one less, and $m-3\ge F(m,r)-p-1$ since $\lfloor u/2\rfloor\le u-2$. Otherwise answer positively and designate the pair. If $p+1<r$ only $p$ increases by one. If $p+1=r$ then $u\le2$, so the previous score is at most $r+1$ and the new score is $r$.
+
+The retained family is always nonempty and consistent with the transcript. Induction on the tree gives a lower bound equal to the initial score. Taking $p=0$ recovers the lower bounds in Theorem \ref{thm:sparse} and Proposition \ref{prop:old}.
+\end{proof}
+\section{Comparison with earlier bounds}\label{app:prior}
+Theorem 4 of \cite{fkw} gives the sufficient condition $d/n\ge(\ell-1)/(2\ell-1)$ for individual testing to be optimal with queries of size at most $\ell$. At $\ell=2$ this recovers $1/3$. The lower bound in any model allowing singletons cannot exceed $n-1$.
+
+The unrestricted upper bound of \cite[Proposition 3.8]{leu} for $n\ge3d+1$ is $3d-1+\lceil(n-3d-1)/2\rceil=F(n,d)$. The pair-only opening in Section \ref{sec:singles} makes every test legal before a clean item becomes available.
+
+With at most $d$ defectives and tests of size at most two, \cite[\S4.2, Theorem 17]{bgpv} gives the upper bound $\lceil n/2\rceil-2+2d$. Proposition \ref{prop:matching} at $p=0$ gives the exact value $\min\{n,F(n+1,d)\}$. For $(11,4)$ these numbers are 12 and 11. With exactly four defectives the optimum drops to 10.
+
+\input{refs}
+\end{document}

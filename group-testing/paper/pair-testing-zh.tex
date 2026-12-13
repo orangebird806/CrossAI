@@ -1,0 +1,293 @@
+\newif\ifzh\zhtrue
+\input{style}
+\begin{document}
+\opentitle
+\begin{abstract}
+在 $n$ 件物品中有恰好 $d$ 件次品。每次必须选择两件不同的物品，询问是否至少一件为次品。我们证明，当 $1\le d<n/2$ 时，找全次品所需的最坏检测次数的最小值为
+$\lfloor(n+3d)/2\rfloor-1$。这修正了 Cariolaro、Shen 和 Zhang 的猜想 4.4。按物品总数计，最小反例为 $(n,d)=(11,4)$，最优值是 10，猜想值为 11。
+Fischer、Klasner 和 Wegener 已在允许单测的模型中给出同一表达式作为上界。本文确定了禁止单测带来的额外代价，并用两个图论下界和一个分块算法，在至少有两件合格品时把精确解推广到 $d\le 2n/3$。推广也适用于只知道次品数上限的情形。
+\end{abstract}
+\noindent\textbf{关键词}\quad 组合群测，自适应决策树，极值图论，对手论证，形式化证明
+
+\section{问题与主要结果}
+检测结果为阳性当且仅当被测物品中至少有一件次品。物品可重复使用，下一次选择可以依赖此前的全部回答。算法起初没有已知合格品，必须对每个合法输入无误地确定全部标签。记 $\pair(d,n)$ 为每次恰测两件时，所有自适应决策树中最小的最坏深度。设
+\begin{equation}\label{eq:F}
+ g=n-d,\qquad F(n,d)=\Z{\frac{n+3d}{2}}-1=2d+\Z{\frac g2}-1.
+\end{equation}
+\begin{theorem}[猜想 4.4 的修正]\label{thm:sparse}
+若 $1\le d<n/2$，则 $\pair(d,n)=F(n,d)$。在文献 \cite{csz} 的猜想范围 $3\le d\le\lfloor n/2\rfloor-1$ 内，原猜想成立当且仅当 $d=3$，或 $d=4$ 且 $n$ 为偶数。
+\end{theorem}
+\noindent 文献 \cite[定理 4.3]{csz} 给出的上界仍然成立。其与最优值之差为
+\begin{equation}\label{eq:gap}
+ \Ce{n/2}+2d-3-F(n,d)=\Ce{\frac{d+(n\bmod 2)}{2}}-2.
+\end{equation}
+当 $d$ 增大，误差可以任意大。下表区分前人结果与本文的工作。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{0.20\linewidth}L{0.343\linewidth}L{0.375\linewidth}@{}}
+\toprule
+问题 & 已有结果 & 本文结论\\
+\midrule
+每次至多两件 & \cite{fkw} 给出 $F$ 上界和 $1/3$ 阈值，已蕴含精确公式 & 作为前人结果的推论，另证有已知阳性对时的精确值\\
+每次恰好两件 & \cite{csz} 确定 $d=1,2$ 的值，并对更大 $d$ 提出猜想 & 定理 \ref{thm:sparse} 确定猜想全域的值及所有等号情形\\
+次品较多或次品数未知 & \cite{csz} 含 $g=1,2$ 的边界情形，\cite{bgpv} 研究限制组大小的搜索 & 定理 \ref{thm:main} 给出 $d\le 2g$ 的统一公式，并给出其余范围的上下界\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+两个例子说明了区别。$(11,4)$ 的最优值 10 已经能用允许单测的旧下界证出。$(10,4)$ 的最优值同样为 10，但旧下界只能给出 9。本文需要解决的是后一个例子所显示的困难，同时保证整个构造从第一问起就只使用不同物品组成的配对。
+
+\clearpage
+\section{允许单测的已知结果与严格双件测试}\label{sec:singles}
+\subsection{允许单测时的精确值}
+记 $\sing(d,n)$ 为允许单测和双件测试时的最优值。下述公式可从 Fischer、Klasner 和 Wegener 的技术报告直接推出。报告中的阳性对拆分方法和对手维护互不相交阳性对的做法也用于本文。
+\begin{prop}[文献 \cite{fkw} 的推论]\label{prop:old}
+若 $1\le d<n$，则 $\sing(d,n)=\min\{n-1,F(n,d)\}$。
+\end{prop}
+\begin{proof}
+逐件检测可在 $n-1$ 次内结束。文献 \cite[定理 1(ii)]{fkw} 用至多两件的测试给出另外一个上界 $F(n,d)$。其定理 3 在 $n\le 3d$ 时给出下界 $n-1$。
+若 $n>3d$，则对前 $q=\lceil(n-3d)/2\rceil$ 次检测均回答阴性。至少有 $m=n-2q\in\{3d-1,3d\}$ 件物品未被测过。限定次品全在其中任意 $m$ 件内，始终有至少两种可能。此后的查询在这 $m$ 件上至多涉及两件。再用定理 3，至少还需 $m-1$ 次。两段相加得 $n-q-1=F(n,d)$。
+\end{proof}
+Leu \cite[引理 2.8、命题 3.8]{leu} 在不限制组大小的模型中也得到 $n\ge 3d+1$ 时的同一数值上界。Aldridge \cite[算法 4、5]{ald} 在分析渐近效率时讨论了相同的二分步骤。Eppstein 等 \cite{pair} 研究相近的配对问题，计量的是允许并行的轮数。本文以单次检测计费，不处理允许任意组大小的 Hu--Hwang--Wang 猜想 \cite[公开问题 8]{survey}。
+
+\subsection{最小反例及其含义}
+若有一个合格搭档 $z$，便可通过 $\{a,z\}$ 读出 $a$ 的标签。面对阳性对 $\{a,b\}$，只需读 $a$。若 $a$ 合格，则 $b$ 是次品。若 $a$ 是次品，则将未确定的 $b$ 放回待测集合。这样每次至少确定一件次品。
+\begin{proof}[定理 \ref{thm:sparse} 的上界]
+连续检测互不相交的配对。若前 $d$ 对全为阳性，每对恰有一件次品，至少有一件未测的合格品。用它读出每对的一个端点，共需 $2d\le F(n,d)$ 次。若首个阴性之前有 $p<d$ 个阳性，用这个阴性对的一个端点作搭档，按上述办法处理 $p$ 个阳性对。此后待测物品至多 $n-2-p$ 件，次品恰有 $d-p$ 件。由命题 \ref{prop:old} 和
+\[
+ 2p+1+F(n-2-p,d-p)=F(n,d)
+\]
+即得上界。若剩余标签由总数确定，可直接结束。
+\end{proof}
+在 $(n,d)=(11,4)$ 时，四对全为阳性只用 8 次。否则 $p\le3$，已用 $2p+1$ 次，至多还需 $9-2p$ 次。命题 \ref{prop:old} 同时排除了 9 次。式 \eqref{eq:gap} 表明猜想范围内没有更小的反例。
+更能显示下界难点的是 $(10,4)$。允许单测只需 9 次，定理 \ref{thm:sparse} 给出 10 次。一般地，当 $2d<n\le3d-2$ 时，两个最优值相差 $\lfloor(3d-n)/2\rfloor$。下面的下界正是要补上这一差距。
+
+\section{统一公式与两个下界}\label{sec:lower}
+用 $\varepsilon=0$ 表示恰有 $d$ 件次品，用 $\varepsilon=1$ 表示次品数在已知的 $[a,d]$ 内，其中 $0\le a<d$。此时 $g=n-d$ 是合格品数的下限。记 $\PP(n,d)$ 为恰测两件时的最优值，暂略去 $a$。以下上界允许任意不超过 $d$ 的次品数，下界仅用 $d-1,d$ 两层输入，因此当两界相等时，最优值与 $a$ 无关。记
+\[
+ \hh=\Z{\frac{g+\varepsilon}{2}},\quad
+ \FL(n,d)=F(n+\varepsilon,d)=2d+\hh-1 .
+\]
+对 $r\ge1$，将 $m$ 个顶点尽量均分成 $r$ 个团，允许空团。所得边数为
+\begin{equation}\label{eq:B}
+ B(m,r)=r\binom{q}{2}+qs,\qquad m=qr+s,\quad 0\le s<r.
+\end{equation}
+若图中独立集大小至多为 $r$，则边数至少为 $B(m,r)$。事实上，删去一个极大独立集，每个余下的顶点都至少有一条边通往该集合。逐次删除就数出至少 $\sum_{i\ge1}\max\{m-ir,0\}=B(m,r)$ 条不同的边。这是 Turán 定理的补图形式。
+
+\begin{theorem}[统一精确界]\label{thm:main}
+设 $d\ge1$ 且 $g=n-d\ge2$。令
+\begin{align}
+ D(n,d)&=2d+B(d,g-1),\label{eq:D}\\
+ \AAe(n,d)&=\FL(n,d)+B(d-1,g),\label{eq:A}\\
+ \LL(n,d)&=\max\{D(n,d),\AAe(n,d)\}.\label{eq:L}
+\end{align}
+总有 $\PP(n,d)\ge\LL(n,d)$。若 $d\le 2g$，即 $d\le2n/3$，则取等号。
+\end{theorem}
+当 $d<g$ 时，两项 $B$ 均为零，得到定理 \ref{thm:sparse} 及其区间版本。当 $d=g\ge2$ 时，恰知总数的答案是 $2d+\max\{1,\lfloor d/2\rfloor-1\}$。若恰知总数且 $g=1$，所有双件检测都是阳性，无法识别。若 $g=2$，只有一个阴性对，答案为 $\binom n2-1$，与 \cite[命题 2.6、2.7]{csz} 一致。
+
+\begin{lem}[唯一独立集]\label{lem:unique}
+一个 $n$ 点图若恰有一个大小为 $b\ge2$ 的独立集 $I$，则至少有 $2(n-b)+B(n-b,b-1)$ 条边。
+\end{lem}
+\begin{proof}
+每个 $v\notin I$ 至少有两个邻点在 $I$ 内。否则移去其唯一邻点或任意一点，再放入 $v$，便得到另一个独立集。其余 $n-b$ 个顶点也不能含大小为 $b$ 的独立集。将两类边相加即可。
+\end{proof}
+\begin{proof}[式 \eqref{eq:D} 的下界]
+以物品为顶点，将阳性对记作边。合格品构成独立集。只要仍有某个大小为 $g$ 的独立集与阳性回答相容，就回答阳性。否则所有这样的独立集都包含所问两点，阴性回答没有排除任何候选。在正确的叶子处独立集唯一，由引理 \ref{lem:unique} 即得结论。重复检测只会增加代价。
+\end{proof}
+
+\subsection{多保留一件合格品}
+仅用式 \eqref{eq:D} 有时不够。例如 $n=20,d=12$ 时该式给出 29，而式 \eqref{eq:A} 给出 30。第二个下界让对手暂时保留比实际要求多一件合格品的候选集，再从中删去一个物品，生成多个与历史相容的真实输入。
+
+\begin{proof}[式 \eqref{eq:A} 的下界]
+设 $H$ 为已回答阳性的边所成的图。暂以所有大小为 $g+1$ 的独立集为辅助候选。只要其中某个候选允许回答阳性，就回答阳性并加边。否则回答阴性。令 $P$ 为历次阴性测试涉及的顶点集合。每个辅助候选都包含 $P$，且辅助候选族始终非空。
+当 $|P|\le g-1$ 时，从任一辅助候选中删除一个不在 $P$ 内的顶点，至少有两种选择。这些真实输入都有 $g$ 件合格品，且给出同一段历史。因此算法还不能停止。
+
+考虑第一次按上述规则将使 $|P|$ 达到或超过 $g$ 的查询。这样的查询必然出现，因为树的深度有限。此刻尚未回答它。设这次询问中不在 $P$ 内的顶点组成 $Q$，$t=|Q|\in\{1,2\}$，$C=P\cup Q$。每个辅助候选都包含 $C$。记之前的阳性次数为 $m$，则之前的阴性次数至少为 $\lceil |P|/2\rceil$。令
+\[
+ R=2(d-1)+B(d-1,g).
+\]
+目标是证明总代价至少为 $R+\hh+1$。
+
+\smallskip\noindent\textbf{情形一，$|C|=g+1$。}
+此时 $t=2$，$|P|=g-1$，辅助候选唯一。引理 \ref{lem:unique} 给出 $m\ge R$。对当前询问改答阳性，保留分别从 $C$ 中删去 $Q$ 的一个顶点的两种真实输入。还要再问一次才能区分。因此总计至少
+$R+\lceil(g-1)/2\rceil+2\ge R+\hh+1$ 次。
+
+\smallskip\noindent\textbf{情形二，$|C|=g$。}
+辅助候选恰为 $C\cup\{v\}$，其中 $v$ 遍历某个大小为 $q\ge1$ 的集合 $X$。任选 $c\in C$，将 $c$ 与 $X$ 中除一个以外的所有顶点连边，即可得到唯一的大小为 $g+1$ 的独立集。引理 \ref{lem:unique} 给出
+\begin{equation}\label{eq:reserve}
+ m+q-1\ge R .
+\end{equation}
+若当前回答阳性，可保留合格品集 $(C\setminus\{u\})\cup\{v\}$，其中 $u\in Q,v\in X$。在这批输入上还需至少 $(q-1)+(t-1)$ 次。为此，对手保留两个选择集的笛卡尔积。只要 $v$ 至少有两个候选，若查询涉及其中一个，可把这个候选排除并答阳性。若同时问两个候选，答案已固定为阳性。其余查询至多区分 $u$ 的两个取值。故每次至多使两个选择集的大小之和减一。
+
+若 $\varepsilon=1$，当前也可以回答阴性，保留 $C$ 及所有 $C\cup\{v\}$。即便在 $C$ 这个输入上，也必须逐个排除 $q$ 个额外顶点，因为每次测试至多区分一个这样的扩充与 $C$。取较难的分支，再用式 \eqref{eq:reserve}，总代价至少为
+\[
+ m+\Ce{\frac{g-t}{2}}+1+(q-1)+\max\{t-1,\varepsilon\}
+ \ \ge\ R+1+\hh .
+\]
+末步分别代入 $t=1,2$ 即得。两种情形中，最终用于迫使算法继续询问的都是真实输入。
+\end{proof}
+
+\section{分块策略与匹配的上界}\label{sec:blocks}
+将 $n$ 件物品分成 $g$ 个非空块，第 $i$ 块大小为 $1+x_i$，其中 $\sum_i x_i=d$。先给每块放一个顶点，随后每次把一个新顶点加入某块，依次与块内已有顶点配对检测。最后一个顶点加到第 $j$ 块，$x_j\ge1$。若始终没有阴性，选定两块 $u,v$ 作交叉检测。记
+\begin{equation}\label{eq:hit}
+ H_\varepsilon(x,j)=\FL(n,d)+\sum_{i=1}^g\binom{x_i-\mathbf1_{i=j}}2,\qquad
+ K(x,u,v)=2d+\sum_{i=1}^g\binom{x_i}2+x_ux_v.
+\end{equation}
+\begin{prop}[任意分块的代价]\label{prop:partition}
+最坏检测次数至多为
+$\max\{H_\varepsilon(x,j),K(x,u,v)\}$。
+\end{prop}
+
+\begin{proof}
+\textbf{出现阴性。}
+若剩余 $m$ 件物品中次品数为 $r$ 或至多为 $r$，用合格搭档收尾的预算为
+$\min\{m-1+\varepsilon,\FL(m,r)\}$，其中 $r\ge1$。这由命题 \ref{prop:old} 及以下相同的归纳得到。若 $m+\varepsilon\le3r$，逐件读取，恰知总数时省去最后一次。否则取一对检测，阴性去掉两件，阳性再读一个端点后去掉至少一件和一个次品名额。两步分别使 $\FL$ 至少下降 1 和 2。若上限已为零或没有待测物品，直接结束。
+
+考虑第一个阴性出现前，正要往一个有 $s$ 个顶点的块加入新顶点。把尚未分配的其余顶点视为单点块，其余所有块的大小记作 $b_1,\ldots,b_c$。此时 $c\ge g-1$。这一轮至多问 $s$ 次。阴性对的两个顶点合格，旧块中另外 $s-1$ 件必为次品。其他块共剩 $m=n-s-1$ 件，次品数或其上限为 $r=d-s+1$。
+
+其他每块至多有一件合格品。用合格搭档逐个读取，找到合格品或只剩一件未读时停止。这样至多花费 $k=\sum_i(b_i-1)=m-c$ 次，即可从各块合计确定恰好 $k$ 件次品，另有若干合格品也可能已知。由于 $r-k=c-g+2\ge1$，可以使用前述收尾预算。连同此前所有检测，总代价至多为
+\begin{align*}
+ &\sum_i\binom{b_i}{2}+\binom{s}{2}+s+k+\FL(m-k,r-k)\\
+ &\qquad=\FL(n,d)+\sum_i\binom{b_i-1}{2}+\binom{s-1}{2}.
+\end{align*}
+右侧是将新顶点加入前的值。随着各块扩大，二项式之和单调不减，最后一次加入前恰为式 \eqref{eq:hit} 中 $H_\varepsilon$ 的附加项。
+
+\smallskip\noindent\textbf{块内全为阳性。}
+每块至多有一件合格品，同时总共至少有 $g$ 件合格品，故每块恰好一件。块 $u,v$ 间恰有一个阴性对，问到只剩一个可能时可以省下末次检测。确定这两件合格品后，逐块用搭档找出其余合格品。总计至多
+\[
+ \sum_i\binom{1+x_i}{2}+(1+x_u)(1+x_v)-1+\sum_{i\ne u,v}x_i
+ =K(x,u,v).\qedhere
+\]
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{blocks-13.pdf}
+\caption{13 件中有 8 件次品。五块大小依次为 $2,2,3,3,3$。实线是 11 个块内检测。若全为阳性，按虚线最多再问 3 次。若也全为阳性，则第 2、4 件都合格。其余三块各至多再问 2 次，总计 20 次。}
+\label{fig:example}
+\end{figure}
+图 \ref{fig:example} 中，若末次加入在一个三点块，首次阴性发生在块内时至多花费 19 次。全阳性分支给出上界 20，而式 \eqref{eq:D} 也给出 20。
+
+\begin{proof}[定理 \ref{thm:main} 的上界]
+若 $g=2$，选 $x=(0,d)$，最后加入第二块，交叉检测这两块。此时 $K=2d+\binom d2$，且 $H_\varepsilon\le K$，对所有 $d$ 都有 $K=D$。
+
+设 $g\ge3$。要让 $H_\varepsilon=\AAe$，只需在 $x_j$ 减去 1 后，$g$ 个数两两之差至多为 1。要让 $K=D$，只需将 $x_u,x_v$ 相加合并后，所得 $g-1$ 个数两两之差至多为 1，因为
+$\binom{x_u}2+\binom{x_v}2+x_ux_v=\binom{x_u+x_v}2$。
+当 $1\le d\le2g-1$ 时，将 $d$ 尽量均分为 $g$ 份，选最小两份合并，另选一份最大的作末次加入所在块。减一后的数列仍均衡。合并前所有值为 0 和 1，或为 1 和 2。合并两个最小值后，最大值与最小值仍至多差 1。
+当 $d=2g$ 时，取
+\[
+ (x_1,\ldots,x_g)=(1,\underbrace{2,\ldots,2}_{g-2},3).
+\]
+合并前两项或将末项减一，同样都得到均衡数列。故两个预算分别达到式 \eqref{eq:A}、\eqref{eq:D}。定理 \ref{thm:sparse} 随之由 $d<g$ 的情形及式 \eqref{eq:gap} 得证。
+\end{proof}
+
+\section{界的适用范围与尚未确定的参数}\label{sec:gap}
+对于 $g\ge3$，取 $0\le t\le d-1$，将 $t$ 均分给前两块作为额外顶点数，将 $d-t$ 均分给其他 $g-2$ 块。交叉检测前两块，最后加点到其他块中最大的一块。由命题 \ref{prop:partition}，
+\begin{align}
+ \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
+ J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
+ K(t)&=2d+\binom t2+B(d-t,g-2).\notag
+\end{align}
+两个函数的相邻差分均单调不减，故其最大值也为离散凸函数。可二分求出最小值。这个上界不要求枚举决策树。
+
+\begin{cor}[固定合格品数的稠密情形]\label{cor:dense}
+设 $g\ge3$，$q=\lfloor d/(g-1)\rfloor\ge1$。若 $q+\lfloor q^2/4\rfloor\ge\hh$，则 $\PP(n,d)=D(n,d)$。
+\end{cor}
+\begin{proof}
+在式 \eqref{eq:opt} 取 $t=q$，则 $K(q)=D$。由式 \eqref{eq:B}，
+\[
+ K(q)-J(q)=1-\hh+\Z{q^2/4}+\Z{\frac{d-q-1}{g-2}}
+ \ge q+\Z{q^2/4}-\hh\ge0 .\qedhere
+\]
+\end{proof}
+同样，若 $d/g$ 有界且 $g$ 足够大，将 $d-1$ 均分为 $g$ 份后给其中一份加 1，并把这一份留到最后，就有 $H_\varepsilon=\AAe$。取另两份交叉检测，$K-\AAe$ 等于有界项减去 $\hh$，因此当 $g$ 充分大时，$\PP=\AAe$。
+
+对于恰知总数的模型，按 $n$ 递增计算式 \eqref{eq:L}、\eqref{eq:opt}，两者第一次不相等出现在 $(37,25)$。此时 $g=12$，$D=A_0=67$，$t=3$ 给出 $(J,K)=(68,67)$，$t=4$ 给出 $(67,68)$。由凸性可知 $U_0=68$。这些界只证明 $67\le\pair(25,37)\le68$。一般决策树可以交错检测各块，分块构造本身不能排除 67 次的策略。
+
+\section{形式化范围与独立复核}\label{sec:verification}
+在 Lean 4.19.0 的标准库中，我们把标签表示为布尔值，把策略表示为带端点标号的二叉树。每个节点都必须合法。若任意两个相容输入沿树产生相同回答序列，它们在全体物品上的标签必须一致。这等价于每个可达叶子都能给出唯一的正确输出。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{.37\linewidth}L{.586\linewidth}@{}}
+\toprule
+结论 & 证据和范围\\
+\midrule
+定理 \ref{thm:sparse}、式 \eqref{eq:gap}、最小反例 & Lean 一般证明，另有 $(11,4)$ 的独立极小极大搜索\\
+命题 \ref{prop:old}、区间计数及已知阳性对 & Lean 一般证明，严格双件模型取 $2d<n$，见附录\\
+定理 \ref{thm:main} 的两个下界 & Lean 对任意 $d\ge1,\ g\ge2$ 的一般证明\\
+分块上界、式 \eqref{eq:opt} 及推论 \ref{cor:dense} & 第 \ref{sec:blocks}、\ref{sec:gap} 节给出数学证明，另有有限程序复核\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+独立搜索把候选集编码成位集，逐一枚举能划分当前候选集的合法测试。仅当两个分支都能在剩余深度内完成时才接受。除去恒定测试和记忆化，只按二叉树叶子容量剪枝。该程序不导入公式或构造。在 $(11,4)$ 上，深度 9 不可行，深度 10 可行。第 \ref{sec:singles} 节具体策略对 330 种输入的完整分布如下。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+检测次数 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+输入数 & 1 & 26 & 118 & 143 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+对分块算法，我们回放了 $3\le n\le20$、$1\le d\le n-2$ 的 171 组参数。恰有 $d$ 件次品时共 2,096,901 个输入，至多 $d$ 件时共 17,825,796 个输入。每次回放核对检测是否合法、相同回答历史下动作是否一致、输出是否正确以及最坏深度。有限回放用于检查实现，不承担一般定理的证明。
+
+在项目的 \project{} 目录中运行以下命令即可复核。
+\begin{quote}\small
+\verb|(cd lean && lake build)|\\
+\verb|python3 experiments/verify.py --through 20|\\
+\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|
+\end{quote}
+
+\appendix
+\section{已知互不相交阳性对的精确剩余代价}\label{sec:app}
+这里给出经 Lean 验证的另一条证明路线，便于独立核查定理 \ref{thm:sparse}。它沿用 \cite[第 4 节]{fkw} 中维护配对的对手策略，改变自由物品的回答规则，并把能否单测纳入分数。
+
+设活跃物品共 $m$ 件，其中恰有 $r<m$ 件次品，另已知 $p\le r$ 对互不相交的阳性对。未配对的活跃物品称为自由物品，集合外的所有标签固定。记 $u=m-r$。禁止单测且集合外没有合格品时称为锁定。定义
+\begin{equation}\label{eq:score}
+ V(m,r,p)=
+ \begin{cases}
+ r,&p=r,\\
+ F(m,r)-p,&p<r\text{ 且锁定},\\
+ \min\{m-1,F(m,r)-p\},&p<r\text{ 且未锁定}.
+ \end{cases}
+\end{equation}
+
+\begin{prop}\label{prop:matching}
+给定这些阳性对且不另计费用，允许单测时最优剩余次数为未锁定分数。禁止单测、没有外部合格品且 $2r<m$ 时为锁定分数。若次品数只知在 $[a,r]$ 内，$0\le a<r$，将式中的 $m$ 换为 $m+1$ 即可。后一种计数承诺在允许单测时也包含 $r=m$。
+\end{prop}
+\begin{proof}
+上界从已知的 $p$ 对开始执行第 \ref{sec:singles} 节策略。允许单测时也可改为逐件读取。若 $p=r$，只需确定每对中哪一件为次品。对区间承诺沿用第 \ref{sec:blocks} 节的收尾规则。
+区间下界化为恰知总数的下界。在多一件自由物品、共 $r$ 件次品的问题中忽略该物品。原来的物品中必有 $r$ 或 $r-1$ 件次品，已知阳性对仍然成立。确定其余标签后即可推出忽略的标签。
+
+以下只证恰知总数的下界。对手在每一步保留全部满足当前状态的输入。若 $r>0$，至少有两种可能。若有指定对，可让其中一对恰有一件次品并交换方向，剩下 $m-2$ 件可容纳 $r-1$ 件次品并满足另外 $p-1$ 个约束。若无指定对，可直接交换一件次品与一件合格品。故正确的叶子分数为零。下面说明每次检测至多使分数下降 1。
+
+\smallskip\noindent\textbf{固定回答或触及指定对。}
+恒定回答保留原状态。若触及指定对的端点，就把这个端点固定为次品并移出，解除这一对的约束，将另一端点恢复为自由物品。回答阳性，$m,r,p$ 各减一，分数下降 1。跨两个指定对的查询同样适用。
+
+\smallskip\noindent\textbf{读取一个自由物品。}
+这只可能发生在未锁定状态。若 $p=r$，自由物品都已知合格。否则在 $u\ge2$ 时将它固定为合格品并移出，两项预算各至多减 1。在 $u=1$ 时将它固定为次品并移出，保留最后一件合格品，分数由 $r$ 降到 $r-1$。
+
+\smallskip\noindent\textbf{读取两个不同的自由物品。}
+若 $p=r$，回答恒定。若 $p=r-1$ 且 $u\ge3$，回答阴性，移出两件并解除锁定。新 $F-p$ 恰少 1，而 $m-3\ge F(m,r)-p-1$，因为 $\lfloor u/2\rfloor\le u-2$。其余情况回答阳性，加入这对约束。若 $p+1<r$，只需将 $p$ 加 1。若 $p+1=r$，则 $u\le2$，旧分数至多 $r+1$，新分数为 $r$。
+
+每步保留的子族非空且与全部历史相容。沿决策树归纳即可得初始分数为下界。取 $p=0$ 便得到定理 \ref{thm:sparse} 和命题 \ref{prop:old} 的下界。
+\end{proof}
+
+\clearpage
+\section{与已有结果的进一步对照}
+\label{app:prior}
+Fischer、Klasner 和 Wegener \cite{fkw} 的技术报告第 4 页给出 $2d+\lfloor(n-d)/2\rfloor-1$ 这一上界，第 6 至 9 页给出至多测两件时逐件检测的阈值。第 9 页的定理 4 对每次至多测 $\ell$ 件给出充分条件 $d/n\ge(\ell-1)/(2\ell-1)$。代入 $\ell=2$ 恢复阈值 $1/3$。该结论仍允许单测，其下界不会超过 $n-1$。
+
+Leu \cite[命题 3.8]{leu} 在 $n\ge3d+1$ 时的上界可写成
+\[
+ 3d-1+\Ce{\frac{n-3d-1}{2}}=\Z{\frac{n+3d}{2}}-1.
+\]
+该命题允许任意大小的检测。仅凭这个式子不能推出只用双件测试的策略。本文在第 \ref{sec:singles} 节明确构造取得合格搭档之前的开局。
+
+Benevides 等 \cite[第 4.2 节，定理 17]{bgpv} 对次品至多 $d$ 件、每次至多测 $k$ 件的情形给出上下界。代入 $k=2$ 后，上界为 $\lceil n/2\rceil-2+2d$。由命题 \ref{prop:matching} 取 $p=0$，允许单测时的精确值是 $\min\{n,F(n+1,d)\}$。例如 $n=11,d=4$ 时，上述文献上界为 12，精确值为 11。若已知次品数恰好为 4，精确值才是 10。
+
+\input{refs}
+\end{document}

@@ -1,0 +1,6 @@
+name = "pairTesting"
+version = "0.1.0"
+defaultTargets = ["PairTesting"]
+
+[[lean_lib]]
+name = "PairTesting"
