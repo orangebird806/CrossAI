@@ -1,0 +1,117 @@
+\section{分块上界何时最优}\label{sec:gap}
+本节假设 $g\ge3$。取 $0\le t\le d-1$，将 $t$ 均分给前两块作为额外顶点数，将 $d-t$ 均分给其他 $g-2$ 块。交叉检测前两块，最后加点到其他块中最大的一块。由命题 \ref{prop:partition}，
+\begin{align}
+ \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
+ J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
+ K(t)&=2d+\binom t2+B(d-t,g-2).\notag
+\end{align}
+由 $B(m+1,r)-B(m,r)=\lfloor m/r\rfloor$，两个函数的相邻差分均单调不减。它们的最大值也是离散凸函数，可二分求出最小值。若只需判断式 \eqref{eq:opt} 是否达到下界，做两次比较即可。
+
+\subsection{两次比较的判据}\label{sec:criterion}
+令 $p=\lfloor(d-1)/g\rfloor$，$q=\lfloor d/(g-1)\rfloor$，并定义
+\begin{align}
+ t_D&=\min\{q+1,d-(g-2)q\},\qquad
+ t_A=\max\{2p,d-1-(g-2)(p+1)\},\label{eq:ends}\\
+ T(t)&=1+\Z{\frac{t^2}4}+\Z{\frac{d-1-t}{g-2}}.\label{eq:T}
+\end{align}
+\begin{theorem}[分块上界与图论下界的相等条件]\label{thm:criterion}
+当 $d\le2g$ 时，$\UU=\LL$。当 $d>2g$ 时，
+\begin{equation}\label{eq:test}
+ \UU=\LL\quad\Longleftrightarrow\quad
+ \hh\le T(t_D)\quad\text{或}\quad \hh\ge T(t_A).
+\end{equation}
+第一种比较成立时 $\PP=D$，第二种比较成立时 $\PP=\AAe$。
+\end{theorem}
+\begin{proof}
+当 $d\le2g$ 时，定理 \ref{thm:main} 证明中的分块恰由式 \eqref{eq:opt} 给出。以下设 $d>2g$。将总和为 $m$ 的 $r$ 个非负整数均分可使它们的二项式系数之和最小，因为将较大者的一单位移到较小者，在两数相差至少 2 时会严格减小该和。因此达到最小值当且仅当每份是 $\lfloor m/r\rfloor$ 或 $\lceil m/r\rceil$。
+
+对 $K$，将前两份合并，达到最小值 $D$ 时合并项至多为 $q+1$，其余 $g-2$ 项均至少为 $q$。故 $t_D$ 是使 $K=D$ 的最大 $t$。对 $J$，考虑减一后的 $g$ 份。要达到最小值 $\AAe$，前两份的和至少为 $2p$，其余每份至多为 $p+1$。故 $t_A$ 是使 $J=\AAe$ 的最小 $t$。这两个端点都可由均分后选取相应的最大一份或最小两份得到。
+
+由式 \eqref{eq:opt}，$K(t)-J(t)=T(t)-\hh$。当 $t\ge1$ 时，$T$ 单调不减，因为第一个取整项每步至少增 1，第二个至多减 1。因此式 \eqref{eq:test} 右侧任一条件成立，在相应端点就达到下界。反之，若 $\UU=\LL=D$，最优分割必有 $K(t)=D$，故 $1\le q\le t\le t_D$，并有 $T(t)\ge\hh$。若 $\UU=\LL=\AAe$，则必有 $J(t)=\AAe$，故 $t\ge t_A\ge1$，并有 $T(t)\le\hh$。两者都给出所需条件。
+\end{proof}
+
+\begin{cor}[两个易用的充分条件]\label{cor:dense}
+若 $q\ge1$ 且 $\hh\le q+\lfloor q^2/4\rfloor$，则 $\PP=D$。若 $\hh\ge(p+1)^2+1$，则 $\PP=\AAe$。
+\end{cor}
+\begin{proof}
+第一种情形取 $t=q$。均分给出 $K(q)=D$，且 $\lfloor(d-1-q)/(g-2)\rfloor\ge q-1$，从而 $J(q)\le D$。第二种情形取 $t=t_A$。减一后的均分给出 $J(t_A)=\AAe$，且 $t_A\le2p+1$，剩余各份至多为 $p+1$，所以 $T(t_A)\le1+p(p+1)+p+1$。这两个直接构造也适用于 $d\le2g$。
+\end{proof}
+
+\subsection{何种开局不能改进这个上界}\label{sec:cover}
+沿决策树从根开始一直回答阳性，以测试过的配对作边。设 $e$ 是第一次使独立数从 $g+1$ 降到 $g$ 的边，记加边后的图为 $G$。在此之前至少有两种合法输入，树不能停止。加一条边至多使独立数降低 1，故这段历史及对 $e$ 的阳性回答必然可行。
+
+\begin{theorem}[临界图可以分成 $g$ 个团的策略]\label{thm:cover}
+在 $G$ 的顶点可划分为 $g$ 个非空团的所有策略中，最小最坏深度为 $\UU$。允许在团内配对测完之前就做跨团测试，之后的检测没有额外限制。
+\end{theorem}
+
+先说明一个有合格搭档时的剩余问题。给定 $c\ge2$ 个非空块，第 $i$ 块大小为 $b_i$，每块至多有一件合格品。称不含合格品的块为空块。若 $\varepsilon=0$，恰有一个空块。若 $\varepsilon=1$，允许零个或一个空块。
+\begin{lem}\label{lem:missing}
+令 $k=\sum_i(b_i-1)$。上述问题的最优剩余代价为
+$k+\lfloor(c+1+\varepsilon)/2\rfloor$。
+\end{lem}
+\begin{proof}
+由第 \ref{sec:blocks} 节的读块方法，上界为 $k+\FL(c,1)$。若每块必有一件合格品，则最优值恰为 $k$，因为对手可将任何被问到的非单点块中的一个端点判为次品并删去，每次仅使 $k$ 减 1。
+
+现在允许一个空块。仍然优先用上述删点规则，保持空块承诺。只读一个单点块且 $c\ge3$ 时，回答合格并去掉这块。问两个单点块且 $c\ge4$ 时，回答两者都合格并去掉这两块。每次使所述下界至多减 1。若 $c=2,3$ 且问两个单点块，则回答恰有一件次品，两件合成一个恰有一件合格品的块。其余块均非空，故至少还需 $k+1$ 次。
+若 $c=2$ 且单读一件，恰有一个空块时可回答该件是次品，还需 $k$ 次。允许没有空块时回答该件合格，另一块的 $k+1$ 件中至多一件合格。全为次品的输入迫使算法逐件排除所有可能的合格品。固定回答的测试不影响论证。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:cover} 的证明]
+式 \eqref{eq:opt} 的构造属于所述策略。反过来，任选 $G$ 的一个团划分，块大小为 $1+x_i$，记块内边数之和为 $W=d+\sum_i\binom{x_i}2$。边 $e$ 必在某个块 $j$ 内，否则加边之前就不可能有 $g+1$ 元独立集。
+
+先对 $e$ 回答阴性。取加边前的一个 $g+1$ 元独立集 $I$。它在块 $j$ 中含 $e$ 的两端点，在其他每块中恰含一个顶点。对每条已测的跨块边，将其在 $I$ 之外的一个端点指定为次品。设在其他各块中共删去 $z$ 个这样的顶点。每块仍至少剩一个顶点，此前的跨块检测至少有 $z$ 次。块 $j$ 的标签已全部确定，其他 $g-1$ 块满足引理 \ref{lem:missing}，且引理中的每个输入均与全部回答相容。故最坏深度至少为
+\[
+ W+z+(d-x_j-z)+\hh=H_\varepsilon(x,j).
+\]
+
+再对 $e$ 回答阳性。继续按式 \eqref{eq:D} 的对手规则，最终阳性图中有唯一的 $g$ 元独立集，每块恰有一个入选顶点。块中每个未入选顶点必须连到其他块的某个入选顶点，否则可替换本块的入选顶点。这需要 $d$ 条跨块边。另从每块的未入选顶点中各选一个，所得集合也不能独立。若所有 $x_i>0$，独立均匀地选择时，一条连接两块未入选顶点的边被选中的概率为 $1/(x_i x_j)$。由并集界，这样的边至少有 $\min_{i\ne j} x_i x_j$ 条。有 $x_i=0$ 时该下界自然成立。故总代价至少为 $W+d+\min_{i\ne j}x_ix_j$。
+
+按 $x_1\le\cdots\le x_g$ 排序。$H_\varepsilon$ 在从最大项减一时最小。取 $t=x_1+x_2\le d-1$，两条下界分别至少为 $J(t)$ 与 $K(t)$，因为固定各部分的和时均分最优。结合式 \eqref{eq:opt} 得证。
+\end{proof}
+
+恰知总数时，式 \eqref{eq:test} 首次出现严格缺口的参数是 $(n,d)=(37,25)$。此时 $D=A_0=67$，$t=3,4$ 分别给出 $(J,K)=(68,67),(67,68)$。因此 $67\le\pair(25,37)\le68$。若 67 次可行，其临界图必定无法用 12 个团划分。区间计数时首次缺口在 $(34,23)$，下界为 62，上界为 63。
+
+\section{上下界之差的规模}\label{sec:profile}
+令 $\Delta=\UU-\LL$。这衡量两条界的距离，只能作为分块算法与未知最优值之差的上界。为方便起见，在 $g=2$ 时令 $\UU=D$。
+\begin{theorem}[缺口的宽度与高度]\label{thm:profile}
+对任一计数承诺，固定物品总数 $n$，使 $\Delta>0$ 的整数 $1\le d\le n-2$ 共有
+\begin{equation}\label{eq:width}
+ (2^{1/3}-2^{-1/3})n^{2/3}+O(n^{1/3})
+\end{equation}
+个。令 $c=d/g^{3/2}$。当 $g\to\infty$ 时，关于 $d$ 一致地有
+\begin{equation}\label{eq:profile}
+ \frac{\Delta}{g}=\Phi(c)+O(g^{-1/2}),\quad
+ \Phi(c)=\begin{cases}
+ \min\{(\sqrt2-c)^2/2,\,(2c-\sqrt2)^2/4\},&1/\sqrt2\le c\le\sqrt2,\\
+ 0,&\text{其他}.
+ \end{cases}
+\end{equation}
+特别地，$\UU/\PP=1+O(n^{-2/3})$ 一致成立。
+\end{theorem}
+
+\begin{proof}
+由推论 \ref{cor:dense}，若 $\Delta>0$，则 $p+1\ge\sqrt{\hh}$，$q<2\sqrt{\hh}$。故 $d$ 与 $g^{3/2}$ 同阶。下文在 $c$ 的任意有界正区间内估计，区间可取为包含全部可能缺口和 $\Phi$ 支集的固定闭区间。由式 \eqref{eq:ends}，$t_D=d/g+O(1)$，$t_A=2d/g+O(1)$。对 $t=O(\sqrt g)$，有 $T(t)=t^2/4+O(\sqrt g)$。因此由式 \eqref{eq:test}，除两端各 $O(g)$ 的误差带外，$\Delta>0$ 等价于
+\[
+  g^{3/2}/\sqrt2<d<\sqrt2\,g^{3/2}.
+\]
+代入 $d=n-g$，两端变为 $g=2^{-1/3}n^{2/3}+O(n^{1/3})$ 和 $g=2^{1/3}n^{2/3}+O(n^{1/3})$。相减得到式 \eqref{eq:width}。
+
+设 $\Delta>0$，则 $T(t_D)<\hh<T(t_A)$。令 $t_*$ 是 $[t_D,t_A]$ 中首个满足 $T(t_*)\ge\hh$ 的整数。由单调性与凸性，$J$ 在 $t_A$ 前不增，$K$ 在 $t_D$ 后不减，故最优分割可取 $t_*-1$ 或 $t_*$。两者均为 $\sqrt{2g}+O(1)$。由式 \eqref{eq:opt}，
+\[
+ K(t+1)-K(t)=t-\Z{\frac{d-1-t}{g-2}},\qquad
+ J(t+1)-J(t)=\Z{t/2}-\Z{\frac{d-1-t}{g-2}}.
+\]
+第二个取整分式为 $d/g+O(1)$。由各自的最小值点 $t_D,t_A$ 求和，得到
+\begin{align*}
+ K(t)-D &= (t-d/g)^2/2+O(\sqrt g),\\
+ J(t)-\AAe &= (t-2d/g)^2/4+O(\sqrt g).
+\end{align*}
+在上述两个分割处，$|K-J|=O(\sqrt g)$。减去 $\max\{D,\AAe\}$，即得两个平方项的较小者，误差为 $O(\sqrt g)$。在前述端点误差带内，$\Phi$ 为 $O(1/g)$，故式 \eqref{eq:profile} 对缺口为零的情况也成立。最后，缺口内 $D$ 与 $g^2$ 同阶，$\Delta=O(g)$，且 $g$ 与 $n^{2/3}$ 同阶，给出相对误差界。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.88\linewidth]{gap-profile.pdf}
+\caption{恰知总数时的归一化缺口。实线为 $g=200$ 时按整数公式计算的值，虚线为式 \eqref{eq:profile}。极限曲线在 $c=1$ 达到峰值 $(3-2\sqrt2)/2$。}
+\label{fig:profile}
+\end{figure}

@@ -1,0 +1,117 @@
+\section{When the block bound is optimal}\label{sec:gap}
+Assume $g\ge3$. Choose $0\le t\le d-1$. Split $t$ extra vertices evenly between the first two blocks and $d-t$ evenly among the other $g-2$ blocks. Cross the first two blocks and make the last addition to a largest of the other blocks. Proposition \ref{prop:partition} gives
+\begin{align}
+ \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
+ J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
+ K(t)&=2d+\binom t2+B(d-t,g-2).\notag
+\end{align}
+The identity $B(m+1,r)-B(m,r)=\lfloor m/r\rfloor$ shows that both functions have nondecreasing first differences. Their maximum is also discrete convex, so binary search gives a minimizing $t$. Two comparisons suffice to decide whether the resulting value meets the lower bound.
+
+\subsection{A criterion using two comparisons}\label{sec:criterion}
+Set $p=\lfloor(d-1)/g\rfloor$ and $q=\lfloor d/(g-1)\rfloor$. Define
+\begin{align}
+ t_D&=\min\{q+1,d-(g-2)q\},\qquad
+ t_A=\max\{2p,d-1-(g-2)(p+1)\},\label{eq:ends}\\
+ T(t)&=1+\Z{\frac{t^2}4}+\Z{\frac{d-1-t}{g-2}}.\label{eq:T}
+\end{align}
+\begin{theorem}[Equality of the block and graph bounds]\label{thm:criterion}
+For $d\le2g$ we have $\UU=\LL$. For $d>2g$,
+\begin{equation}\label{eq:test}
+ \UU=\LL\quad\Longleftrightarrow\quad
+ \hh\le T(t_D)\quad\text{or}\quad \hh\ge T(t_A).
+\end{equation}
+The first comparison gives $\PP=D$. The second gives $\PP=\AAe$.
+\end{theorem}
+\begin{proof}
+For $d\le2g$, the partitions in the proof of Theorem \ref{thm:main} occur in \eqref{eq:opt}. Suppose $d>2g$. Among $r$ nonnegative integers of sum $m$, the sum of their binomial coefficients of order two is minimized exactly by balanced vectors. Transferring one unit from a larger entry to a smaller one strictly decreases the sum whenever the entries differ by at least two.
+
+For $K$, merge the first two entries. To attain $D$, the merged entry must be at most $q+1$ and each of the other $g-2$ entries at least $q$. Thus $t_D$ is the largest $t$ attaining $D$. For $J$, consider the $g$ entries after the decrement. To attain $\AAe$, the first two must sum to at least $2p$ and each of the others is at most $p+1$. Thus $t_A$ is the smallest $t$ attaining $\AAe$. Both endpoints are feasible by taking a largest entry or the two smallest entries of the respective balanced vectors.
+
+By \eqref{eq:opt}, $K(t)-J(t)=T(t)-\hh$. For $t\ge1$, the first floor in $T$ increases by at least one per step and the second decreases by at most one. Thus $T$ is nondecreasing there. Either comparison on the right of \eqref{eq:test} attains the lower bound at the corresponding endpoint. Conversely, if $\UU=\LL=D$, an optimal split has $K(t)=D$, hence $1\le q\le t\le t_D$ and $T(t)\ge\hh$. If $\UU=\LL=\AAe$, it has $J(t)=\AAe$, hence $t\ge t_A\ge1$ and $T(t)\le\hh$. This proves necessity.
+\end{proof}
+
+\begin{cor}[Two sufficient conditions]\label{cor:dense}
+If $q\ge1$ and $\hh\le q+\lfloor q^2/4\rfloor$, then $\PP=D$. If $\hh\ge(p+1)^2+1$, then $\PP=\AAe$.
+\end{cor}
+\begin{proof}
+In the first case take $t=q$. This gives $K(q)=D$ and $\lfloor(d-1-q)/(g-2)\rfloor\ge q-1$, so $J(q)\le D$. In the second case take $t=t_A$. The balanced vector after decrement gives $J(t_A)=\AAe$. Also $t_A\le2p+1$ and each remaining entry is at most $p+1$, so $T(t_A)\le1+p(p+1)+p+1$. Both direct constructions apply also for $d\le2g$.
+\end{proof}
+
+\subsection{An opening for which no improvement is possible}\label{sec:cover}
+Follow positive answers from the root and put an edge at each queried pair. Let $e$ be the first edge whose addition lowers the independence number from $g+1$ to $g$, and let $G$ be the graph just after that addition. Until this step at least two admissible inputs remain. One edge can lower the independence number by at most one. Thus this prefix exists in every correct tree and a positive answer to $e$ is feasible.
+
+\begin{theorem}[Trees with a partition of the critical graph into cliques]\label{thm:cover}
+Among trees for which $G$ admits a partition of its vertices into $g$ nonempty cliques, the optimum is $\UU$. The tree may test across the cliques before completing them, and the continuation is unrestricted.
+\end{theorem}
+
+We first treat a residual problem with a clean helper. There are $c\ge2$ blocks of sizes $b_i\ge1$. Each contains at most one clean item. Call a block empty if it has no clean item. For $\varepsilon=0$ exactly one block is empty. For $\varepsilon=1$ zero or one may be empty.
+
+\begin{lem}\label{lem:missing}
+Let $k=\sum_i(b_i-1)$. The optimum in this residual problem is $k+\lfloor(c+1+\varepsilon)/2\rfloor$.
+\end{lem}
+\begin{proof}
+The procedure in Section \ref{sec:blocks} costs at most $k+\FL(c,1)$. If instead each block is required to have one clean item, the optimum is $k$. An adversary may declare a queried member of a nonsingleton block defective, deleting it at a loss of just one unit of $k$.
+
+With the empty-block promise use the same deletion whenever possible. A single read of a singleton block for $c\ge3$ can be answered clean, removing that block. A query of two singleton blocks for $c\ge4$ can be answered with both clean, removing both. Each step reduces the proposed lower bound by at most one. For $c=2,3$ a query of two singleton blocks can leave exactly one of them defective. Combine them into a single block with one clean item. All other blocks now have one clean item, so at least $k+1$ queries remain.
+
+For $c=2$, a single read of a singleton can be answered defective if one block must be empty. This leaves $k$ queries. If zero empty blocks are allowed, answer clean. The other $k+1$ items have at most one clean member. On the all-defective input for that block, each query rules out at most one possible clean item. Queries with a fixed answer do not help.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:cover}]
+The construction in \eqref{eq:opt} belongs to this class. Conversely, take any such partition, write the sizes as $1+x_i$, and put $W=d+\sum_i\binom{x_i}2$, the number of internal edges. The edge $e$ must be internal to some block $j$. Otherwise the partition would already have ruled out an independent $(g+1)$-set before $e$.
+
+First answer $e$ negatively. Take an independent $(g+1)$-set $I$ from just before $e$. It contains both endpoints in block $j$ and one vertex in every other block. For each earlier cross edge, declare one endpoint outside $I$ defective. If this deletes $z$ distinct vertices in the other blocks, at least $z$ cross tests have been paid for and each other block still has a vertex. All labels in block $j$ are known. On the other $g-1$ blocks every input of Lemma \ref{lem:missing} is consistent with all answers so far. The total depth is at least
+\[
+ W+z+(d-x_j-z)+\hh=H_\varepsilon(x,j).
+\]
+
+Now answer $e$ positively and continue with the adversary for \eqref{eq:D}. The final graph of positive answers has a unique independent $g$-set, selecting one vertex in each block. Every unselected vertex needs a neighbor selected in another block, or it could replace the selected member of its own block. This costs $d$ cross edges. A transversal of the unselected vertices also cannot be independent. If all $x_i>0$, choose one unselected vertex per block independently and uniformly. Each cross edge between unselected vertices is chosen with probability $1/(x_i x_j)$. By the union bound there must be at least $\min_{i\ne j}x_ix_j$ such edges. This lower bound is trivial if some $x_i=0$. The total cost is at least $W+d+\min_{i\ne j}x_ix_j$.
+
+Order the entries as $x_1\le\cdots\le x_g$. The smallest $H_\varepsilon$ comes from decrementing a largest entry. Put $t=x_1+x_2\le d-1$. Balancing within each subtotal shows that the two lower bounds are at least $J(t)$ and $K(t)$ respectively. Apply \eqref{eq:opt}.
+\end{proof}
+
+For exact counts the first gap in \eqref{eq:test} occurs at $(n,d)=(37,25)$. Here $D=A_0=67$, and $t=3,4$ give $(J,K)=(68,67),(67,68)$ respectively. Hence $67\le\pair(25,37)\le68$. A tree of depth 67 would need a critical graph with no partition into 12 cliques. For interval counts the first gap occurs at $(34,23)$, with lower bound 62 and upper bound 63.
+
+\section{Size of the gap between the bounds}\label{sec:profile}
+Let $\Delta=\UU-\LL$. This difference bounds the excess of the block construction over the unknown optimum. Put $\UU=D$ for $g=2$.
+\begin{theorem}[Width and height of the gap]\label{thm:profile}
+For either count promise and fixed population size $n$, the number of integers $1\le d\le n-2$ with $\Delta>0$ is
+\begin{equation}\label{eq:width}
+ (2^{1/3}-2^{-1/3})n^{2/3}+O(n^{1/3}).
+\end{equation}
+Let $c=d/g^{3/2}$. As $g\to\infty$, uniformly in $d$,
+\begin{equation}\label{eq:profile}
+ \frac{\Delta}{g}=\Phi(c)+O(g^{-1/2}),\quad
+ \Phi(c)=\begin{cases}
+ \min\{(\sqrt2-c)^2/2,\,(2c-\sqrt2)^2/4\},&1/\sqrt2\le c\le\sqrt2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In particular $\UU/\PP=1+O(n^{-2/3})$ uniformly.
+\end{theorem}
+\begin{proof}
+If $\Delta>0$, Corollary \ref{cor:dense} implies $p+1\ge\sqrt{\hh}$ and $q<2\sqrt{\hh}$. Thus $d$ has order $g^{3/2}$. It suffices to make all further estimates on a fixed compact subinterval of $(0,\infty)$ for $c$, large enough to contain both the possible gaps and the support of $\Phi$. By \eqref{eq:ends}, $t_D=d/g+O(1)$ and $t_A=2d/g+O(1)$. For $t=O(\sqrt g)$ we have $T(t)=t^2/4+O(\sqrt g)$. By \eqref{eq:test}, apart from bands of width $O(g)$ at both endpoints, $\Delta>0$ is equivalent to
+\[
+ g^{3/2}/\sqrt2<d<\sqrt2\,g^{3/2}.
+\]
+Substituting $d=n-g$ gives boundaries $g=2^{-1/3}n^{2/3}+O(n^{1/3})$ and $g=2^{1/3}n^{2/3}+O(n^{1/3})$. Their difference gives \eqref{eq:width}.
+
+Suppose $\Delta>0$, so that $T(t_D)<\hh<T(t_A)$. Let $t_*$ be the first integer in $[t_D,t_A]$ with $T(t_*)\ge\hh$. By convexity, $J$ is nonincreasing up to $t_A$ and $K$ is nondecreasing from $t_D$ onward. Thus a minimum occurs at $t_*-1$ or $t_*$. Both are $\sqrt{2g}+O(1)$. From \eqref{eq:opt},
+\[
+ K(t+1)-K(t)=t-\Z{\frac{d-1-t}{g-2}},\qquad
+ J(t+1)-J(t)=\Z{t/2}-\Z{\frac{d-1-t}{g-2}}.
+\]
+The common floor is $d/g+O(1)$. Summing from the respective minima $t_D,t_A$ gives
+\begin{align*}
+ K(t)-D &= (t-d/g)^2/2+O(\sqrt g),\\
+ J(t)-\AAe &= (t-2d/g)^2/4+O(\sqrt g).
+\end{align*}
+At both candidate splits, $|K-J|=O(\sqrt g)$. Subtracting $\max\{D,\AAe\}$ therefore gives the smaller quadratic term up to $O(\sqrt g)$. In the endpoint bands $\Phi=O(1/g)$, so \eqref{eq:profile} holds also when the gap vanishes. Finally, in the gap $D$ has order $g^2$, $\Delta=O(g)$ and $g$ has order $n^{2/3}$, giving the relative bound.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.88\linewidth]{gap-profile.pdf}
+\caption{Normalized gap for exact counts. The solid line uses the integer formulas at $g=200$. The dashed line is \eqref{eq:profile}, with peak $(3-2\sqrt2)/2$ at $c=1$.}
+\label{fig:profile}
+\end{figure}

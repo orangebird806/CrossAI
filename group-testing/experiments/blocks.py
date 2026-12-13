@@ -40,6 +40,61 @@ def costs(d: int, g: int, t: int, loose: bool = False) -> tuple[int, int]:
     return early, late
 
 
+def threshold(d: int, g: int, t: int) -> int:
+    """The late cost minus the early cost, plus floor((g+epsilon)/2)."""
+    return 1 + t*t//4 + (d-1-t)//(g-2)
+
+
+def endpoints(d: int, g: int) -> tuple[int, int]:
+    """Rightmost minimizer of K, then leftmost minimizer of J."""
+    q = d//(g-1)
+    p = (d-1)//g
+    return min(q+1, d-(g-2)*q), max(2*p, d-1-(g-2)*(p+1))
+
+
+def certified(n: int, d: int, loose: bool = False) -> bool:
+    """Test whether the paper's lower and block bounds coincide.
+
+    This is a constant number of integer operations, with no search.
+    A False result does not exclude an optimal tree outside this class.
+    """
+    g = n-d
+    if not (d > 0 and g >= 2):
+        raise ValueError("require d >= 1 and n-d >= 2")
+    if g == 2 or d <= 2*g:
+        return True
+    td, ta = endpoints(d, g)
+    h = (g + int(loose))//2
+    return h <= threshold(d, g, td) or threshold(d, g, ta) <= h
+
+
+def minimize(d: int, g: int, loose: bool = False) -> tuple[int, int]:
+    """Return the block bound and the leftmost minimizing split, g >= 3."""
+    if not (d >= 1 and g >= 3):
+        raise ValueError("require d >= 1 and g >= 3")
+    # Both costs and their maximum are discrete convex. Binary search for
+    # the leftmost minimizer independently of the lower bound and criterion.
+    def worst(t: int) -> int:
+        return max(costs(d, g, t, loose))
+
+    left, right = 0, d-1
+    while left < right:
+        mid = (left + right)//2
+        if worst(mid) <= worst(mid+1):
+            right = mid
+        else:
+            left = mid+1
+    return worst(left), left
+
+
+def upper(n: int, d: int, loose: bool = False) -> int:
+    """Evaluate the upper bound without materializing a list of blocks."""
+    g = n-d
+    if not (d > 0 and g >= 2):
+        raise ValueError("require d >= 1 and n-d >= 2")
+    return comb(n, 2)-1 if g == 2 else minimize(d, g, loose)[0]
+
+
 @lru_cache(maxsize=256)
 def plan(n: int, d: int, loose: bool = False) -> tuple[int, tuple[int, ...]]:
     """Return an upper bound and block sizes, in their order of construction.
@@ -53,21 +108,9 @@ def plan(n: int, d: int, loose: bool = False) -> tuple[int, tuple[int, ...]]:
     if g == 2:
         # When only two clean items are guaranteed, search the possible pairs.
         return comb(n, 2)-1, (1, n-1)
-    # Both costs and their maximum are discrete convex. Binary search for
-    # the leftmost minimizer. This optimization is independent of lower().
-    def worst(t: int) -> int:
-        return max(costs(d, g, t, loose))
-
-    left, right = 0, d-1
-    while left < right:
-        mid = (left + right)//2
-        if worst(mid) <= worst(mid+1):
-            right = mid
-        else:
-            left = mid+1
-    t = left
+    total, t = minimize(d, g, loose)
     sizes = balanced(t, 2) + balanced(d-t, g-2)
-    return worst(t), tuple(x+1 for x in sizes)
+    return total, tuple(x+1 for x in sizes)
 
 
 def finish(live: list[int], bad: set[int], d: int, clean: int, ask: Oracle,

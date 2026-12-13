@@ -3,9 +3,9 @@
 \begin{document}
 \opentitle
 \begin{abstract}
-在 $n$ 件物品中有恰好 $d$ 件次品。每次必须选择两件不同的物品，询问是否至少一件为次品。我们证明，当 $1\le d<n/2$ 时，找全次品所需的最坏检测次数的最小值为
+在 $n$ 件物品中有恰好 $d$ 件次品。每次必须选择两件不同的物品，询问是否至少一件为次品。我们证明，当 $1\le d<n/2$ 时，最优策略在最坏情况下需要的检测次数为
 $\lfloor(n+3d)/2\rfloor-1$。这修正了 Cariolaro、Shen 和 Zhang 的猜想 4.4。按物品总数计，最小反例为 $(n,d)=(11,4)$，最优值是 10，猜想值为 11。
-Fischer、Klasner 和 Wegener 已在允许单测的模型中给出同一表达式作为上界。本文确定了禁止单测带来的额外代价，并用两个图论下界和一个分块算法，在至少有两件合格品时把精确解推广到 $d\le 2n/3$。推广也适用于只知道次品数上限的情形。
+Fischer、Klasner 和 Wegener 已在允许单测的模型中给出同一表达式作为上界。本文确定了禁止单测带来的额外代价，并用两个图论下界和一个分块算法，在至少有两件合格品时把精确解推广到 $d\le 2n/3$。推广也适用于只知道次品数上限的情形。进一步地，我们刻画了上下界何时重合，证明了在一类开局限制下分块算法的最优性，并给出一致的相对误差界 $1+O(n^{-2/3})$。
 \end{abstract}
 \noindent\textbf{关键词}\quad 组合群测，自适应决策树，极值图论，对手论证，形式化证明
 
@@ -35,7 +35,7 @@ Fischer、Klasner 和 Wegener 已在允许单测的模型中给出同一表达�
 \end{tabular}
 \end{center}
 
-两个例子说明了区别。$(11,4)$ 的最优值 10 已经能用允许单测的旧下界证出。$(10,4)$ 的最优值同样为 10，但旧下界只能给出 9。本文需要解决的是后一个例子所显示的困难，同时保证整个构造从第一问起就只使用不同物品组成的配对。
+$(11,4)$ 的最优值 10 已经能用允许单测的旧下界证出。$(10,4)$ 的最优值同样为 10，但旧下界只能给出 9。第 \ref{sec:gap} 节刻画分块方法的局限。第 \ref{sec:verification} 节列出已通过 Lean 检查的结论。
 
 \clearpage
 \section{允许单测的已知结果与严格双件测试}\label{sec:singles}
@@ -141,7 +141,7 @@ $\max\{H_\varepsilon(x,j),K(x,u,v)\}$。
 \begin{proof}
 \textbf{出现阴性。}
 若剩余 $m$ 件物品中次品数为 $r$ 或至多为 $r$，用合格搭档收尾的预算为
-$\min\{m-1+\varepsilon,\FL(m,r)\}$，其中 $r\ge1$。这由命题 \ref{prop:old} 及以下相同的归纳得到。若 $m+\varepsilon\le3r$，逐件读取，恰知总数时省去最后一次。否则取一对检测，阴性去掉两件，阳性再读一个端点后去掉至少一件和一个次品名额。两步分别使 $\FL$ 至少下降 1 和 2。若上限已为零或没有待测物品，直接结束。
+$\min\{m-1+\varepsilon,\FL(m,r)\}$，其中 $r\ge1$。下述归纳同时处理两种计数承诺。若 $m+\varepsilon\le3r$，逐件读取，恰知总数时省去最后一次。否则取一对检测，阴性去掉两件，阳性再读一个端点后去掉至少一件和一个次品名额。两步分别使 $\FL$ 至少下降 1 和 2。若上限已为零或没有待测物品，直接结束。
 
 考虑第一个阴性出现前，正要往一个有 $s$ 个顶点的块加入新顶点。把尚未分配的其余顶点视为单点块，其余所有块的大小记作 $b_1,\ldots,b_c$。此时 $c\ge g-1$。这一轮至多问 $s$ 次。阴性对的两个顶点合格，旧块中另外 $s-1$ 件必为次品。其他块共剩 $m=n-s-1$ 件，次品数或其上限为 $r=d-s+1$。
 
@@ -181,29 +181,9 @@ $\binom{x_u}2+\binom{x_v}2+x_ux_v=\binom{x_u+x_v}2$。
 合并前两项或将末项减一，同样都得到均衡数列。故两个预算分别达到式 \eqref{eq:A}、\eqref{eq:D}。定理 \ref{thm:sparse} 随之由 $d<g$ 的情形及式 \eqref{eq:gap} 得证。
 \end{proof}
 
-\section{界的适用范围与尚未确定的参数}\label{sec:gap}
-对于 $g\ge3$，取 $0\le t\le d-1$，将 $t$ 均分给前两块作为额外顶点数，将 $d-t$ 均分给其他 $g-2$ 块。交叉检测前两块，最后加点到其他块中最大的一块。由命题 \ref{prop:partition}，
-\begin{align}
- \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
- J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
- K(t)&=2d+\binom t2+B(d-t,g-2).\notag
-\end{align}
-两个函数的相邻差分均单调不减，故其最大值也为离散凸函数。可二分求出最小值。这个上界不要求枚举决策树。
+\input{extensions-zh}
 
-\begin{cor}[固定合格品数的稠密情形]\label{cor:dense}
-设 $g\ge3$，$q=\lfloor d/(g-1)\rfloor\ge1$。若 $q+\lfloor q^2/4\rfloor\ge\hh$，则 $\PP(n,d)=D(n,d)$。
-\end{cor}
-\begin{proof}
-在式 \eqref{eq:opt} 取 $t=q$，则 $K(q)=D$。由式 \eqref{eq:B}，
-\[
- K(q)-J(q)=1-\hh+\Z{q^2/4}+\Z{\frac{d-q-1}{g-2}}
- \ge q+\Z{q^2/4}-\hh\ge0 .\qedhere
-\]
-\end{proof}
-同样，若 $d/g$ 有界且 $g$ 足够大，将 $d-1$ 均分为 $g$ 份后给其中一份加 1，并把这一份留到最后，就有 $H_\varepsilon=\AAe$。取另两份交叉检测，$K-\AAe$ 等于有界项减去 $\hh$，因此当 $g$ 充分大时，$\PP=\AAe$。
-
-对于恰知总数的模型，按 $n$ 递增计算式 \eqref{eq:L}、\eqref{eq:opt}，两者第一次不相等出现在 $(37,25)$。此时 $g=12$，$D=A_0=67$，$t=3$ 给出 $(J,K)=(68,67)$，$t=4$ 给出 $(67,68)$。由凸性可知 $U_0=68$。这些界只证明 $67\le\pair(25,37)\le68$。一般决策树可以交错检测各块，分块构造本身不能排除 67 次的策略。
-
+\clearpage
 \section{形式化范围与独立复核}\label{sec:verification}
 在 Lean 4.19.0 的标准库中，我们把标签表示为布尔值，把策略表示为带端点标号的二叉树。每个节点都必须合法。若任意两个相容输入沿树产生相同回答序列，它们在全体物品上的标签必须一致。这等价于每个可达叶子都能给出唯一的正确输出。
 
@@ -215,8 +195,8 @@ $\binom{x_u}2+\binom{x_v}2+x_ux_v=\binom{x_u+x_v}2$。
 \midrule
 定理 \ref{thm:sparse}、式 \eqref{eq:gap}、最小反例 & Lean 一般证明，另有 $(11,4)$ 的独立极小极大搜索\\
 命题 \ref{prop:old}、区间计数及已知阳性对 & Lean 一般证明，严格双件模型取 $2d<n$，见附录\\
-定理 \ref{thm:main} 的两个下界 & Lean 对任意 $d\ge1,\ g\ge2$ 的一般证明\\
-分块上界、式 \eqref{eq:opt} 及推论 \ref{cor:dense} & 第 \ref{sec:blocks}、\ref{sec:gap} 节给出数学证明，另有有限程序复核\\
+定理 \ref{thm:main}、式 \eqref{eq:opt}、定理 \ref{thm:criterion} 及推论 \ref{cor:dense} & Lean 证明上下界、任意分割的构造和相等判据，含两种计数承诺下的首个缺口\\
+定理 \ref{thm:cover}、引理 \ref{lem:missing} 与定理 \ref{thm:profile} & 第 \ref{sec:cover}、\ref{sec:profile} 节的数学证明，未作 Lean 验证\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -234,13 +214,17 @@ $\binom{x_u}2+\binom{x_v}2+x_ux_v=\binom{x_u+x_v}2$。
 
 对分块算法，我们回放了 $3\le n\le20$、$1\le d\le n-2$ 的 171 组参数。恰有 $d$ 件次品时共 2,096,901 个输入，至多 $d$ 件时共 17,825,796 个输入。每次回放核对检测是否合法、相同回答历史下动作是否一致、输出是否正确以及最坏深度。有限回放用于检查实现，不承担一般定理的证明。
 
+另对引理 \ref{lem:missing} 的剩余问题独立搜索，逐一检查总数至多 10 时的非降块大小序列及两种空块承诺，共 256 例。对每个声称的最优值，同时验证该深度可行、少一次不可行。对式 \eqref{eq:test}，另取 10,000 组参数，用整数比较和二分优化分别计算，结果一致。
+
 在项目的 \project{} 目录中运行以下命令即可复核。
 \begin{quote}\small
 \verb|(cd lean && lake build)|\\
 \verb|python3 experiments/verify.py --through 20|\\
-\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|
+\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|\\
+\verb|python3 experiments/verify_extensions.py --through 10 --samples 5000|
 \end{quote}
 
+\clearpage
 \appendix
 \section{已知互不相交阳性对的精确剩余代价}\label{sec:app}
 这里给出经 Lean 验证的另一条证明路线，便于独立核查定理 \ref{thm:sparse}。它沿用 \cite[第 4 节]{fkw} 中维护配对的对手策略，改变自由物品的回答规则，并把能否单测纳入分数。

@@ -2,7 +2,7 @@
 
 [**中文论文**](output/pdf/pair-testing-zh.pdf) · [**英文论文**](output/pdf/pair-testing-en.pdf) · [前人结果逐条对照](literature.md) · [论文源码](paper/) · [Lean 证明](lean/PairTesting.lean)
 
-手稿第一页对照前人结果和本文结论。第 6 节说明哪些结论已经过机器验证，附录 B 解释为什么其他模型的定理不能直接解决本题。
+手稿第一页对照前人结果和本文结论。第 7 节说明哪些结论已经过机器验证，附录 B 解释为什么其他模型的定理不能直接解决本题。
 
 ## 已有结果与本文结论
 
@@ -24,6 +24,15 @@ $$
 
 恰有 25 件次品、共 37 件物品时，目前这两个下界与分块上界只能将答案缩小到 67 或 68 次。
 
+## 第二版新增结果
+
+- [定理 3](lean/PairTesting/Exact.lean)的严格双件测试精确公式和[任意分割的上界构造](lean/PairTesting/Partition.lean)都已通过 Lean 验证。
+- [定理 6](lean/PairTesting/Threshold.lean)用两次整数比较判断分块上界是否达到图论下界。[推论 7](lean/PairTesting/Consequences.lean)给出两个简单充分条件。[两种计数条件下的最小缺口](lean/PairTesting/Examples.lean)已在 Lean 中确认，区间计数的第一处是 34 件、次品至多 23 件，界为 62 和 63。
+- 定理 8 证明，若始终回答阳性时，独立数第一次降到 $g$ 的检测图能分成 $g$ 个团，即使允许提前跨块查询、任意选择后续检测，最坏代价仍不能低于优化后的分块上界。
+- 定理 10 确定上下界缺口的渐近形状。固定 $n$，两条界仅留下 $O(n^{2/3})$ 个尚不能确定最优值的次品数。分块代价与真实最优值的比值一致为 $1+O(n^{-2/3})$。定理 8 和定理 10 在正文给出数学证明，未作 Lean 验证。
+
+[第一版中文稿固定链接](https://github.com/orangebird806/MathAndComputerScience/blob/502248bbb1314453feeecf582ca2ac74c22def90358abe9449b3b5a1b769bfe9/group-testing/output/pdf/pair-testing-zh.pdf)
+
 ## 复核
 
 在本目录运行以下命令。Lean 工程固定为 4.19.0，Python 程序只需要 3.10 及以上版本的标准库。
@@ -32,9 +41,10 @@ $$
 (cd lean && lake build)
 python3 experiments/verify.py --through 20
 python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256
+python3 experiments/verify_extensions.py --through 10 --samples 5000
 ```
 
 - [Lean 入口](lean/PairTesting.lean)列出猜想全域、最小反例及已知阳性对的定理和公理依赖。[图论下界](lean/PairTesting/GraphLower.lean)覆盖所有 $g\ge2$。分块上界见正文第 4、5 节。
 - [独立搜索](experiments/exhaustive.py)不调用论文公式。它对 $(11,4)$ 排除了深度 9，并找到深度 10 的策略。
-- [开局算法](experiments/pairs.py)回放了 923,079 个输入。[分块算法](experiments/blocks.py)在两种计数条件下总计回放了 19,922,697 个输入。完整复核需要几分钟。
+- [开局算法](experiments/pairs.py)回放了 923,079 个输入。[分块算法](experiments/blocks.py)在两种计数条件下总计回放了 19,922,697 个输入。[补充复核](experiments/verify_extensions.py)独立搜索了引理 9 的 256 个小规模问题，并用 10,000 个算例核对判据。完整复核需要几分钟。
 - 运行 `make -C paper` 可重建两份 PDF。需要 XeLaTeX、xeCJK、Latin Modern 和 Noto CJK 字体。矢量插图随源码提供。

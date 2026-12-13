@@ -4,7 +4,7 @@
 \opentitle
 \begin{abstract}
 Each test of two distinct items reports whether at least one is defective. We determine the minimum worst-case depth of an adaptive identification tree when exactly $d$ of $n$ items are defective and $1\le d<n/2$. It is $\lfloor(n+3d)/2\rfloor-1$. This corrects Conjecture 4.4 of Cariolaro, Shen and Zhang. The smallest counterexample by population size has $(n,d)=(11,4)$ and needs ten tests instead of the conjectured eleven.
-Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. Two graph lower bounds and a block construction then give an exact formula up to $d=2n/3$ when $n-d\ge2$, including a version in which only an upper limit on the count is known.
+Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. Two graph lower bounds and a block construction then give an exact formula up to $d=2n/3$ when $n-d\ge2$, including a version in which only an upper limit on the count is known. We characterize equality of the bounds, prove optimality for a class of openings and obtain a uniform approximation ratio $1+O(n^{-2/3})$.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Group testing, adaptive search, decision trees, extremal graphs.
 
@@ -20,7 +20,7 @@ The upper bound in \cite[Theorem 4.3]{csz} remains valid. Its excess over the op
 \begin{equation}\label{eq:gap}
  \Ce{n/2}+2d-3-F(n,d)=\Ce{\frac{d+(n\bmod 2)}{2}}-2.
 \end{equation}
-The excess is unbounded as $d$ grows. We distinguish three statements.
+The excess is unbounded as $d$ grows.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}L{0.18\linewidth}L{0.36\linewidth}L{0.374\linewidth}@{}}
@@ -177,28 +177,7 @@ For $d=2g$, use
 Merging the first two entries or decrementing the last again gives a balanced vector. This attains both target budgets. Theorem \ref{thm:sparse} follows from $d<g$ and \eqref{eq:gap}.
 \end{proof}
 
-\section{Further regimes and a remaining gap}\label{sec:gap}
-For $g\ge3$ choose $0\le t\le d-1$. Split $t$ extra vertices evenly between the first two blocks and $d-t$ evenly among the other $g-2$ blocks. Cross the first two and make the last addition to a largest of the other blocks. Proposition \ref{prop:partition} gives
-\begin{align}
- \PP(n,d)&\le\UU(n,d)=\min_{0\le t\le d-1}\max\{J(t),K(t)\},\label{eq:opt}\\
- J(t)&=\FL(n,d)+B(t,2)+B(d-1-t,g-2),\notag\\
- K(t)&=2d+\binom t2+B(d-t,g-2).\notag
-\end{align}
-Both functions have nondecreasing first differences. Their maximum is discrete convex as well, so binary search finds a minimizing $t$ without enumerating decision trees.
-
-\begin{cor}[Fixed number of clean items]\label{cor:dense}
-Let $g\ge3$ and $q=\lfloor d/(g-1)\rfloor\ge1$. If $q+\lfloor q^2/4\rfloor\ge\hh$, then $\PP(n,d)=D(n,d)$.
-\end{cor}
-\begin{proof}
-Take $t=q$ in \eqref{eq:opt}. Then $K(q)=D$. By \eqref{eq:B},
-\[
- K(q)-J(q)=1-\hh+\Z{q^2/4}+\Z{\frac{d-q-1}{g-2}}
- \ge q+\Z{q^2/4}-\hh\ge0 .\qedhere
-\]
-\end{proof}
-Conversely, if $d/g$ stays bounded as $g$ grows, split $d-1$ evenly among $g$ entries, increment one entry and add to that block last. Then $H_\varepsilon=\AAe$. For any two other blocks the difference $K-\AAe$ is a bounded term minus $\hh$, so eventually $\PP=\AAe$.
-
-For exact counts, evaluating \eqref{eq:L} and \eqref{eq:opt} in order of increasing $n$ gives their first gap at $(37,25)$. Here $g=12$, $D=A_0=67$, and $t=3,4$ give $(J,K)=(68,67),(67,68)$ respectively. Convexity gives $U_0=68$. These bounds establish only $67\le\pair(25,37)\le68$. A general tree can interleave internal and cross tests. The block construction alone cannot exclude depth 67.
+\input{extensions-en}
 
 \section{Formal scope and independent checks}\label{sec:verification}
 The Lean 4.19.0 formalization uses the standard library. Labels are Booleans and a strategy is a binary tree with a pair at each internal node. All nodes must be legal. Equal transcripts for two admissible inputs must imply equal labels on the population. This is equivalent to assigning the unique correct output to every reachable leaf.
@@ -211,8 +190,8 @@ Claim & Evidence and scope\\
 \midrule
 Theorem \ref{thm:sparse}, \eqref{eq:gap}, minimality & Lean proofs and an independent minimax search for $(11,4)$\\
 Proposition \ref{prop:old}, intervals and known positive pairs & Lean proofs, with $2d<n$ for the pair-only statements in the appendix\\
-Both lower bounds in Theorem \ref{thm:main} & Lean proofs for every $d\ge1$ and $g\ge2$\\
-Block bound, \eqref{eq:opt} and Corollary \ref{cor:dense} & Proofs in Sections \ref{sec:blocks}--\ref{sec:gap} and finite program checks\\
+Theorems \ref{thm:main} and \ref{thm:criterion}, \eqref{eq:opt}, Corollary \ref{cor:dense} & Lean proofs of the bounds, constructions for all splits, the criterion and the first gaps\\
+Theorems \ref{thm:cover}, \ref{thm:profile} and Lemma \ref{lem:missing} & Mathematical proofs in Sections \ref{sec:cover} and \ref{sec:profile}, outside the Lean formalization\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -230,11 +209,14 @@ Inputs & 1 & 26 & 118 & 143 & 42\\
 
 We replayed the block strategy for all 171 parameter pairs with $3\le n\le20$ and $1\le d\le n-2$. This gives 2,096,901 inputs with exact counts and 17,825,796 with upper limits. The replay checks legal tests, deterministic actions at identical histories, correct outputs and worst-case depths. These finite checks test the implementation. The general bounds have separate proofs.
 
+For Lemma \ref{lem:missing}, a separate minimax search accepts the claimed depth and rejects one less in 256 cases covering both promises and all unordered block sizes up to ten items. On 10,000 further instances, \eqref{eq:test} agrees with integer minimization.
+
 To reproduce the checks, run the following from the \project{} directory.
 \begin{quote}\small
 \verb|(cd lean && lake build)|\\
 \verb|python3 experiments/verify.py --through 20|\\
-\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|
+\verb|python3 experiments/verify_blocks.py --through 20 --minimax 7 --plans 256|\\
+\verb|python3 experiments/verify_extensions.py --through 10 --samples 5000|
 \end{quote}
 
 \appendix
@@ -272,6 +254,7 @@ For $p=r$ the answer is fixed. If $p=r-1$ and $u\ge3$, answer negatively, remove
 
 The retained family is always nonempty and consistent with the transcript. Induction on the tree gives a lower bound equal to the initial score. Taking $p=0$ recovers the lower bounds in Theorem \ref{thm:sparse} and Proposition \ref{prop:old}.
 \end{proof}
+\clearpage
 \section{Comparison with earlier bounds}\label{app:prior}
 Theorem 4 of \cite{fkw} gives the sufficient condition $d/n\ge(\ell-1)/(2\ell-1)$ for individual testing to be optimal with queries of size at most $\ell$. At $\ell=2$ this recovers $1/3$. The lower bound in any model allowing singletons cannot exceed $n-1$.
 

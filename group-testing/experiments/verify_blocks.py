@@ -80,14 +80,27 @@ def check_plans(limit: int) -> None:
                 check(low <= high == max(cross, hit), "cost bookkeeping")
                 if d <= 2*g:
                     check(low == high, "gap in stated range")
+                check(high == blocks.upper(n, d, loose), "inconsistent block upper bound")
+                check(blocks.certified(n, d, loose) == (low == high), "threshold criterion")
+                if g >= 3 and d >= 2:
+                    td, ta = blocks.endpoints(d, g)
+                    check(blocks.costs(d, g, td, loose)[1] == 2*d + blocks.turan(d, g-1),
+                          "late cost above its target")
+                    check(blocks.costs(d, g, ta, loose)[0] ==
+                          blocks.linear(n, d, loose) + blocks.turan(d-1, g),
+                          "early cost above its target")
+                    h = (g + int(loose))//2
+                    for t in (td, ta):
+                        j, k = blocks.costs(d, g, t, loose)
+                        check(k-j == blocks.threshold(d, g, t)-h, "threshold identity")
                 if low < high:
                     first.setdefault(loose, (n, d, low, high))
                 q = d // (g - 1)
                 if g == 2 or q + q*q//4 >= (g + int(loose))//2:
                     check(low == high == 2*d + blocks.turan(d, g-1), "dense regime")
                 if g > 2 and n <= 100:
-                    brute = min(max(blocks.costs(d, g, t, loose)) for t in range(d))
-                    check(brute == high, "partition search missed the minimum")
+                    brute = min((max(blocks.costs(d, g, t, loose)), t) for t in range(d))
+                    check(brute == blocks.minimize(d, g, loose), "partition search missed minimum")
 
     for loose, where in [(False, (37, 25)), (True, (34, 23))]:
         if limit >= where[0]:

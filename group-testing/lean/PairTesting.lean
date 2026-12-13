@@ -1,6 +1,5 @@
 import PairTesting.Conditioned
-import PairTesting.GraphLower
-import PairTesting.Cross
+import PairTesting.Examples
 
 namespace PairTesting
 
@@ -65,6 +64,19 @@ theorem minimal_counterexample {n d : Nat} (hd : 3 ≤ d) (h : d ≤ n/2 - 1)
   rw [equality_cases hd h] at bad
   omega
 
+#print axioms pairs_dense
+#print axioms pairs_dense_interval
+#print axioms Blocks.plan
+#print axioms Blocks.criterion
+#print axioms fixed_clean
+#print axioms fixed_clean_interval
+#print axioms early_threshold
+#print axioms pairs_certified
+#print axioms interval_certified
+#print axioms gap37
+#print axioms gap34
+#print axioms all_before_37
+#print axioms all_before_34
 #print axioms Graph.lower_exact
 #print axioms Graph.lower_interval
 #print axioms Blocks.crossing
