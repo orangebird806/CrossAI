@@ -2,6 +2,8 @@
 
 [**中文论文**](output/pdf/pair-testing-zh.pdf) · [**英文论文**](output/pdf/pair-testing-en.pdf) · [前人结果逐条对照](literature.md) · [论文源码](paper/) · [Lean 证明](lean/PairTesting.lean)
 
+**CrossAI 研究手稿 v3**　研究与验证使用了 AI 辅助工具。结果尚未经过人工复核，手稿未经同行评审。自动检查的范围见第 8 节。
+
 手稿第一页对照前人结果和本文结论。第 8 节说明哪些结论已经过机器验证，附录 B 解释为什么其他模型的定理不能直接解决本题。
 
 ## 已有结果与本文结论

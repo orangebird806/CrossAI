@@ -2,6 +2,8 @@
 
 [**English PDF**](output/pdf/pair-testing-en.pdf) · [**中文版 PDF**](output/pdf/pair-testing-zh.pdf) · [中文概览](README.zh-CN.md) · [Prior results](literature.md) · [LaTeX](paper/) · [Lean](lean/PairTesting.lean)
 
+**CrossAI working manuscript v3.** AI assisted the research and verification. No human has reviewed the results. The manuscript has not been peer reviewed. Section 8 describes the scope of the automated checks.
+
 The papers open with a comparison of previous results and the claims proved here. Section 8 distinguishes mathematical proofs, Lean proofs and finite checks. Both versions use the same theorem numbers.
 
 ## Results
