@@ -9,15 +9,9 @@ ROOT = Path(__file__).resolve().parent
 MARKER = "<!-- catalog -->"
 
 
-def links(mapping):
-    return " · ".join(f"[{label}]({path})" for label, path in mapping.items())
-
-
 def render(data):
-    fields = data["fields"]
-    groups = {key: {} for key in fields}
-    seen = {"fields"}
-    body = []
+    seen = set()
+    table = ["| 论文 · Paper | 关键词 · Keywords |", "| --- | --- |"]
     for project in data["projects"]:
         if not project["results"]:
             raise ValueError("A project needs a supported result")
@@ -32,24 +26,17 @@ def render(data):
             for path in sources.values():
                 if not (ROOT / path).is_file():
                     raise ValueError(f"Missing evidence {path}")
-            body.append(f'<a id="{key}"></a>')
-            if entry is project:
-                body.extend([f'## {entry["title"]}', f'**{entry["title_zh"]}**',
-                             links(sources), entry["status"], entry["model"], entry["model_zh"]])
-            else:
+            if entry is not project:
                 if not entry["fields"] or not entry["claim"] or not entry["claim_zh"]:
                     raise ValueError(f"Incomplete result {key}")
                 for field in entry["fields"]:
-                    groups[field][key] = "#" + key
-                body.extend([f'### {entry["title"]}', f'**{entry["title_zh"]}**',
-                             entry["claim"], entry["claim_zh"], links(sources)])
-            body.append(" · ".join(entry["keywords"]))
-    table = ['<a id="fields"></a>\n\n## 学科索引 · Fields', '',
-             '| Field · 学科 | Results · 成果 |', '| --- | --- |']
-    for field, entries in groups.items():
-        if entries:
-            table.append(f"| {fields[field]} | {links(entries)} |")
-    return "\n".join(table) + "\n\n" + "\n\n".join(body) + "\n"
+                    if field not in data["fields"]:
+                        raise ValueError(f"Unknown field {field}")
+        title = f'[{project["title"]}]({project["links"]["English PDF"]})'
+        zh = f'[{project["title_zh"]}]({project["links"]["中文论文"]})'
+        keywords = " · ".join(project["index_keywords"])
+        table.append(f'| {title}<br>{zh} | {keywords} |')
+    return "\n".join(table) + "\n"
 
 
 def normalize(s):
@@ -99,7 +86,7 @@ def main():
     for item in results:
         print(f'[{item["id"]}] {item["title"]}\n{item["title_zh"]}')
         print(f'{item["claim"]}\n{item["claim_zh"]}')
-        print(data["base_url"] + "README.md#" + item["id"], end="\n\n")
+        print(data["base_url"] + next(iter(item["evidence"].values())), end="\n\n")
 
 
 if __name__ == "__main__":

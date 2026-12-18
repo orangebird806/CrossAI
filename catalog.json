@@ -16,6 +16,7 @@
       "status": "Working manuscript v3 · 未经同行评审",
       "model": "Each adaptive noiseless OR test uses exactly two distinct items. No known clean item is supplied. Minimize the worst-case number of tests needed to identify every defective among n items. The count is exactly d or lies in [a,d] with 0 ≤ a < d. Write g = n − d.",
       "model_zh": "每次恰测两件不同的物品，只报告是否至少有一件次品。起初没有已知合格品。要找全 n 件中的次品，使最坏检测次数最少。次品数恰为 d 或在区间 [a,d] 内，0 ≤ a < d，记 g = n − d。",
+      "index_keywords": ["Combinatorial group testing", "pair testing", "decision trees", "extremal graph theory", "Cariolaro–Shen–Zhang", "arXiv:1407.3631", "Lean 4", "组合群测", "决策树", "极值图论"],
       "keywords": ["combinatorial group testing", "adaptive group testing", "pair testing", "constant pool size", "pool size 2", "decision trees", "组合群测", "自适应群组检测", "双件检测", "决策树"],
       "links": {
         "English PDF": "group-testing/output/pdf/pair-testing-en.pdf",
