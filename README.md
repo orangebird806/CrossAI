@@ -1,4 +1,4 @@
-# 跨学科研究成果检索 · Interdisciplinary Research Index
+# CrossAI · AI 交叉研究 | Interdisciplinary Research Index
 
 **[按学科浏览 · Browse by field](#fields)**　·　**[AI 检索 · Raw JSON](https://raw.githubusercontent.com/orangebird806/MathAndComputerScience/main/catalog.json)**　·　[GitHub 搜索示例 · group testing](https://github.com/search?q=repo%3Aorangebird806%2FMathAndComputerScience+%22group+testing%22&type=code)　·　[收录规范](CONTRIBUTING.md)
 
