@@ -17,13 +17,13 @@
   \renewcommand{\abstractname}{摘要}
   \linespread{1.16}
   \setlength{\parindent}{2em}
-  \newcommand{\arttitle}{每次恰测两件的自适应群测问题}
+  \newcommand{\arttitle}{双件自适应群测的最优检测次数与猜想 4.4 的反例}
   \newcommand{\running}{双件自适应群测的精确界}
   \newcommand{\pubdate}{2026 年 12 月 14 日}
   \newcommand{\draftname}{研究手稿 v3}
 \else
   \linespread{1.022}
-  \newcommand{\arttitle}{Exact bounds for adaptive group testing with pairs}
+  \newcommand{\arttitle}{Exact Costs for Adaptive Group Testing with Pairs and a Counterexample to Conjecture 4.4}
   \newcommand{\running}{Adaptive group testing with pairs}
   \newcommand{\pubdate}{14 December 2026}
   \newcommand{\draftname}{Working manuscript v3}
@@ -31,7 +31,8 @@
 \definecolor{linkink}{HTML}{174D72}
 \usepackage[unicode,colorlinks,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
   bookmarksnumbered,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
-\hypersetup{pdftitle={\arttitle},pdfauthor={},pdfsubject={Combinatorial group testing}}
+\hypersetup{pdftitle={\arttitle},pdfauthor={},pdfsubject={Combinatorial group testing with pools of size exactly two},
+  pdfkeywords={adaptive group testing, pair testing, constant pool size, Cariolaro Shen Zhang Conjecture 4.4, worst-case query complexity, decision trees, extremal graph theory, Lean 4, 自适应群测, 双件检测, 极值图论}}
 \captionsetup{font=small,labelfont=bf,labelsep=quad}
 \pagestyle{fancy}
 \fancyhf{}
@@ -76,5 +77,5 @@
 \fi
 \renewcommand{\qedsymbol}{\(\square\)}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcommand{\project}{\href{https://github.com/orangebird806/MathAndComputerScience/tree/research/group-testing/group-testing}{\texttt{group-testing}}}
+\newcommand{\project}{\href{https://github.com/orangebird806/MathAndComputerScience/tree/main/group-testing}{\texttt{group-testing}}}
 \newcommand{\tg}[1]{\texttt{#1}}

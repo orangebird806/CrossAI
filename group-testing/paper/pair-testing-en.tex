@@ -6,7 +6,7 @@
 Each test of two distinct items reports whether at least one is defective. We determine the minimum worst-case depth of an adaptive identification tree when exactly $d$ of $n$ items are defective and $1\le d<n/2$. It is $\lfloor(n+3d)/2\rfloor-1$. This corrects Conjecture 4.4 of Cariolaro, Shen and Zhang. The smallest counterexample by population size has $(n,d)=(11,4)$ and needs ten tests instead of the conjectured eleven.
 Fischer, Klasner and Wegener gave the same expression as an upper bound with singleton access. We quantify the cost of forbidding singletons. For $n-d\ge2$ we obtain an exact formula through $d=3n/4$, also for an interval of possible counts. We prove that two graph bounds cannot both be tight in certain cases. In particular, 25 defectives among 37 items require 68 tests. Our block strategy has uniform approximation ratio $1+O(n^{-2/3})$.
 \end{abstract}
-\noindent\textbf{Keywords}\quad Group testing, adaptive search, decision trees, extremal graphs.
+\noindent\textbf{Keywords}\quad Group testing, adaptive pair tests, decision trees, extremal graph theory, Lean~4.
 
 \section{Introduction and main results}
 A population of $n$ labeled items contains exactly $d$ defectives. Each query specifies two distinct items and returns the Boolean OR of their defect indicators. A positive answer means at least one is defective. The algorithm may reuse items and adapt each query to all earlier answers. No clean item is supplied. The goal is to identify all labels without error. Write $\pair(d,n)$ for the minimum worst-case number of tests. Set

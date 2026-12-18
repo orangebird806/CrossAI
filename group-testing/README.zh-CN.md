@@ -1,4 +1,4 @@
-# 每次恰测两件的自适应群测问题
+# 双件自适应群测的最优检测次数与猜想 4.4 的反例
 
 [**中文论文**](output/pdf/pair-testing-zh.pdf) · [**英文论文**](output/pdf/pair-testing-en.pdf) · [前人结果逐条对照](literature.md) · [论文源码](paper/) · [Lean 证明](lean/PairTesting.lean)
 

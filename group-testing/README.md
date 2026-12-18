@@ -1,4 +1,4 @@
-# Adaptive group testing with exactly two items per query
+# Exact Costs for Adaptive Group Testing with Pairs and a Counterexample to Conjecture 4.4
 
 [**English PDF**](output/pdf/pair-testing-en.pdf) · [**中文版 PDF**](output/pdf/pair-testing-zh.pdf) · [中文概览](README.zh-CN.md) · [Prior results](literature.md) · [LaTeX](paper/) · [Lean](lean/PairTesting.lean)
 
