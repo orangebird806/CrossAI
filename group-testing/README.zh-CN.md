@@ -33,7 +33,7 @@ $$
 
 [第 7 节的图论证明](paper/equality-zh.tex)尚未形式化。[Lean](lean/PairTesting/Strip.lean) 核对了推论的参数分类和分块预算。[独立程序](experiments/verify_equality.py)核对了 152 种连边方式和 127,392 次计数变化。调用 [blocks.bounds](experiments/blocks.py) 可获得更新后的上下界。首个仍未确定的参数是恰知总数的 $(73,55)$ 或区间计数的 $(69,52)$，分别还差一次检测。
 
-[第二版中文稿固定链接](https://github.com/orangebird806/MathAndComputerScience/blob/fcf02a71b4ceff41fd186940729e2179157e2298ba0e6c9b0bafa2903679f28f/group-testing/output/pdf/pair-testing-zh.pdf)
+[第二版中文稿固定链接](https://github.com/orangebird806/CrossAI/blob/fcf02a71b4ceff41fd186940729e2179157e2298ba0e6c9b0bafa2903679f28f/group-testing/output/pdf/pair-testing-zh.pdf)
 
 ## 第二版新增结果
 
@@ -42,7 +42,7 @@ $$
 - 定理 8 证明，若始终回答阳性时，独立数第一次降到 $g$ 的检测图能分成 $g$ 个团，即使允许提前跨块查询、任意选择后续检测，最坏代价仍不能低于优化后的分块上界。
 - 定理 10 确定上下界缺口的渐近形状。固定 $n$，两条界仅留下 $O(n^{2/3})$ 个尚不能确定最优值的次品数。分块代价与真实最优值的比值一致为 $1+O(n^{-2/3})$。定理 8 和定理 10 在正文给出数学证明，未作 Lean 验证。
 
-[第一版中文稿固定链接](https://github.com/orangebird806/MathAndComputerScience/blob/502248bbb1314453feeecf582ca2ac74c22def90358abe9449b3b5a1b769bfe9/group-testing/output/pdf/pair-testing-zh.pdf)
+[第一版中文稿固定链接](https://github.com/orangebird806/CrossAI/blob/502248bbb1314453feeecf582ca2ac74c22def90358abe9449b3b5a1b769bfe9/group-testing/output/pdf/pair-testing-zh.pdf)
 
 ## 复核
 

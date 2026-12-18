@@ -15,6 +15,12 @@ python3 search.py --json
 
 ## Machine access
 
+```sh
+python3 search.py --help
+python3 search.py --field graph-theory 群测
+python3 search.py --json "Conjecture 4.4"
+```
+
 Read [catalog.json](catalog.json) directly. Each project provides the shared model, status, keywords and links for its results. Each result has a stable ID, bilingual title and claim, field IDs, keywords and evidence. Resolve repository-relative file paths against `base_url`. Look up a result by stable ID with `python3 search.py --json gt-sparse`.
 
 Local search matches all supplied terms within one result, its disciplines, project ID and shared keywords. Quote a phrase to keep its words together. Use `--field` for exact discipline membership and `--json` for structured output. An empty query lists the full catalog. Only supported findings belong on `main`. Keep unsuccessful experiments on research branches.

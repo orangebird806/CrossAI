@@ -1,6 +1,6 @@
 # CrossAI · AI 交叉研究
 
-**Ctrl / ⌘ + F** 搜索关键词　·　[AI 检索 · JSON](https://raw.githubusercontent.com/orangebird806/MathAndComputerScience/main/catalog.json)　·　[分类检索 · Search by field](CONTRIBUTING.md#machine-access)
+**Ctrl / ⌘ + F** 搜索关键词　·　[AI 检索 · JSON](https://raw.githubusercontent.com/orangebird806/CrossAI/main/catalog.json)　·　[分类检索 · Search by field](CONTRIBUTING.md#machine-access)
 
 <!-- catalog -->
 

@@ -29,7 +29,7 @@ Theorem 11 improves the lower bound by one whenever the two adversaries give the
 
 [Section 7](paper/equality-en.tex) gives the graph proof, outside the Lean formalization. [Lean](lean/PairTesting/Strip.lean) checks the arithmetic reduction and block budgets. [Independent checks](experiments/verify_equality.py) cover 152 link assignments and 127,392 single-test transitions. Use [blocks.bounds](experiments/blocks.py) for the improved bounds. The first remaining intervals are 173–174 for $(73,55)$ with exact counts and 164–165 for $(69,52)$ with interval counts.
 
-[Version 2, archived manuscript](https://github.com/orangebird806/MathAndComputerScience/blob/fcf02a71b4ceff41fd186940729e2179157e2298ba0e6c9b0bafa2903679f28f/group-testing/output/pdf/pair-testing-en.pdf)
+[Version 2, archived manuscript](https://github.com/orangebird806/CrossAI/blob/fcf02a71b4ceff41fd186940729e2179157e2298ba0e6c9b0bafa2903679f28f/group-testing/output/pdf/pair-testing-en.pdf)
 
 ## What changed in v2
 
@@ -38,7 +38,7 @@ Theorem 11 improves the lower bound by one whenever the two adversaries give the
 - Theorem 8 shows that the block upper bound is optimal among all trees whose positive graph partitions into $g$ cliques when its independence number first falls to $g$. This allows early cross tests and arbitrary continuations.
 - Theorem 10 gives the limiting shape of the gap. For fixed $n$, the bounds can leave at most $O(n^{2/3})$ values of $d$ undecided. Uniformly in $d$, the block cost is within a factor $1+O(n^{-2/3})$ of the true optimum. Theorems 8 and 10 have mathematical proofs in the paper, outside the Lean formalization.
 
-[Version 1, archived manuscript](https://github.com/orangebird806/MathAndComputerScience/blob/502248bbb1314453feeecf582ca2ac74c22def90358abe9449b3b5a1b769bfe9/group-testing/output/pdf/pair-testing-en.pdf)
+[Version 1, archived manuscript](https://github.com/orangebird806/CrossAI/blob/502248bbb1314453feeecf582ca2ac74c22def90358abe9449b3b5a1b769bfe9/group-testing/output/pdf/pair-testing-en.pdf)
 
 ## Reproduction
 
